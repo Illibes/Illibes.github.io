@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Illibes Studio — games</title>
-<meta name="description" content="Illibes Studio — small independent mobile games. Pump & Shoot and what comes next.">
+<title>Illibes Studio · games</title>
+<meta name="description" content="Illibes Studio: small independent mobile games. Pump & Shoot and what comes next.">
 <meta property="og:title" content="Illibes Studio">
 <meta property="og:description" content="Small independent mobile games. Pump & Shoot and what comes next.">
 <meta property="og:image" content="https://illibes.github.io/pumpshoot/shot2.jpg">
@@ -50,23 +50,13 @@ img { pointer-events: none; }
 /* ================= HERO ================= */
 .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
 #waves { position: absolute; inset: 0; }
-.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #000c 0%, #0005 45%, #0000 70%), linear-gradient(#0000 75%, #000 100%); }
-.hero-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 70px 6vw 0; }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, #0008 0%, #0000 60%), linear-gradient(#0000 75%, #000 100%); }
+.hero-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr; align-items: center; justify-items: center; padding: 70px 6vw 0; }
 .emblem { text-align: center; }
-.emblem img { width: min(300px, 46vw); margin: 0 auto; animation: emblem 3.2s .4s ease both, breathe 6s 3.6s ease-in-out infinite; }
+.emblem img { width: min(340px, 60vw); margin: 0 auto; animation: emblem 3.2s .4s ease both, breathe 6s 3.6s ease-in-out infinite; }
 @keyframes emblem { 0% { opacity: 0; filter: drop-shadow(0 0 40px #fff) blur(6px); transform: scale(.94); } 60% { opacity: 1; filter: drop-shadow(0 0 22px #fffa) blur(0); } 100% { opacity: 1; filter: drop-shadow(0 0 8px #fff5); transform: none; } }
 @keyframes breathe { 50% { filter: drop-shadow(0 0 18px #fff8); } }
 .emblem .claim { margin-top: 28px; font-family: "Cutive Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: #cfcfcf; font-size: 15px; }
-/* the smoky phrase (letters dissolve, then the second phrase condenses) */
-.smoke { position: relative; height: 330px; font: 300 clamp(46px, 6.3vw, 92px) "KoHo", sans-serif; letter-spacing: .12em; text-align: center; line-height: 1.25; color: transparent; }
-.smoke .ph { position: absolute; inset: 0; }
-.smoke span { display: inline-block; text-shadow: 0 0 0 #f5f5f5; }
-.smoke .p1 span { animation: smoky 5s both; }
-.smoke .p1 span:nth-child(even) { animation-name: smoky-mirror; }
-.smoke .p2 span { opacity: 0; animation: condense 3.2s both; }
-@keyframes smoky { 60% { text-shadow: 0 0 40px #f5f5f5; } to { transform: translate3d(15rem, -8rem, 0) rotate(-40deg) skewX(70deg) scale(1.5); text-shadow: 0 0 20px #f5f5f5; opacity: 0; } }
-@keyframes smoky-mirror { 60% { text-shadow: 0 0 40px #f5f5f5; } to { transform: translate3d(18rem, -8rem, 0) rotate(-40deg) skewX(-70deg) scale(2); text-shadow: 0 0 20px #f5f5f5; opacity: 0; } }
-@keyframes condense { from { opacity: 0; transform: translate3d(-6rem, 3rem, 0) skewX(30deg) scale(1.6); text-shadow: 0 0 40px #f5f5f5; } 70% { opacity: 1; text-shadow: 0 0 18px #f5f5f5; } to { opacity: 1; transform: none; text-shadow: 0 0 0 #f5f5f5; } }
 .scroll { position: absolute; left: 50%; bottom: 24px; z-index: 3; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid #ffffffaa; border-radius: 14px; }
 .scroll::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.8s infinite; }
 @keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
@@ -191,8 +181,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 @media (max-width: 900px) {
   .hero-in, .feat, .about { grid-template-columns: 1fr; }
   .hero-in { padding-top: 90px; align-content: center; gap: 10px; }
-  .emblem img { width: 150px; } .emblem .claim { font-size: 11px; margin-top: 14px; }
-  .smoke { height: 190px; }
+  .emblem img { width: 220px; } .emblem .claim { font-size: 11px; margin-top: 14px; }
   .links a:not(.keep) { display: none; }
   .phone { position: static; max-width: 320px; margin: 0 auto; }
   .facts { grid-template-columns: 1fr; }
@@ -224,7 +213,6 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
       <img src="img/logo_full.png" alt="Illibes Studio">
       <div class="claim glowtxt" id="claim"></div>
     </div>
-    <div class="smoke" id="smoke"><div class="ph p1"></div><div class="ph p2"></div></div>
   </div>
   <a class="scroll" href="#games" aria-label="scroll"></a>
 </header>
@@ -239,17 +227,17 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
         <div><h3 class="h_who" style="font-size:2.3em">Pump &amp; Shoot</h3>
           <div class="tags"><span class="tag solid">Android</span><span class="tag" data-en="Closed test · Google Play soon" data-ru="Закрытый тест · скоро в Google Play">Closed test</span></div></div>
       </div>
-      <p class="t_who" data-en="Two of them. One handcar. And a horde that never gets tired. One pumps the lever, the other shoots . . . at first that's enough. Then the rails climb, the dead pour down the walls at fifty degrees, and somewhere ahead waits &lt;span class=fill&gt;a boss that throws&lt;/span&gt; rocks — sometimes its own. Drag to aim, ram whoever gets too close; hand the old gun to &lt;span class=fill&gt;a second gunner&lt;/span&gt; and keep going. &lt;span class=fill&gt;150 stations&lt;/span&gt;. Nobody promised an easy road." data-ru="Их двое. Одна дрезина. И орда, которая не знает усталости. Один качает рычаг, второй стреляет... поначалу этого хватает. Потом рельсы уходят вверх, мертвецы сыплются со стен под пятьдесят градусов, а где-то впереди ждёт &lt;span class=fill&gt;босс, который швыряет&lt;/span&gt; камни. Иногда — своих. Ведёшь прицел пальцем, бьёшь прикладом тех, кто подобрался вплотную; старый ствол отдаёшь &lt;span class=fill&gt;второму стрелку&lt;/span&gt; — и дальше. &lt;span class=fill&gt;150 станций&lt;/span&gt;. Лёгкой дороги никто не обещал."></p>
+      <p class="t_who" data-en="Two survivors on a handcar and an endless horde. One pumps the lever, the other shoots: drag to aim, ram whoever gets too close, burn the turbo uphill. Ahead are &lt;span class=fill&gt;150 stations&lt;/span&gt;, steep descents with the dead falling from above, and &lt;span class=fill&gt;bosses that throw rocks&lt;/span&gt; and even other zombies. Your upgraded gun can go to &lt;span class=fill&gt;a second gunner&lt;/span&gt;." data-ru="Двое выживших на дрезине и орда без конца. Один качает рычаг, второй стреляет: ведёшь прицел пальцем, бьёшь прикладом тех, кто подошёл вплотную, жжёшь турбо на подъёмах. Впереди &lt;span class=fill&gt;150 станций&lt;/span&gt;, крутые спуски, где мертвецы падают сверху, и &lt;span class=fill&gt;боссы, которые швыряют камни&lt;/span&gt; и даже других зомби. Прокачанный ствол можно отдать &lt;span class=fill&gt;второму стрелку&lt;/span&gt;."></p>
       <ul class="facts">
-        <li data-en="15 guns — pistol to railgun" data-ru="15 стволов — от пистолета до рейлгана"></li>
+        <li data-en="15 guns: pistol to railgun" data-ru="15 стволов: от пистолета до рейлгана"></li>
         <li data-en="Endless · Hard · Bridges · Bosses · Defense" data-ru="Бесконечный · Hard · Мосты · Боссы · Оборона"></li>
         <li data-en="“Two guns” mode, 60 stations" data-ru="Режим «На двоих», 60 станций"></li>
         <li data-en="Turrets, upgrades, eras" data-ru="Турели, прокачка, эры"></li>
-        <li data-en="Ads only when you choose" data-ru="Реклама — только по желанию"></li>
+        <li data-en="Ads only when you choose" data-ru="Реклама только по желанию"></li>
         <li data-en="English · Russian" data-ru="Русский · английский"></li>
       </ul>
       <div class="btns">
-        <a class="btn off" href="#"><svg><rect width="100%" height="100%"/></svg><span data-en="Google Play — soon" data-ru="Google Play — скоро"></span></a>
+        <a class="btn off" href="#"><svg><rect width="100%" height="100%"/></svg><span data-en="Google Play · soon" data-ru="Google Play · скоро"></span></a>
         <a class="btn" href="pumpshoot/privacy.html"><svg><rect width="100%" height="100%"/></svg><span data-en="Privacy policy" data-ru="Конфиденциальность"></span></a>
       </div>
       <div class="shots">
@@ -276,12 +264,12 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <div class="about">
     <div>
       <div class="row3 io"><div><h4 class="h_who" data-en="Creators" data-ru="Создатели"></h4>
-        <p class="t_who" data-en="It begins with &lt;span class=fill&gt;one stubborn idea&lt;/span&gt;. Then it gets torn down, rebuilt, torn down again — until it's fun. Not until it's done. Those are different things." data-ru="Всё начинается с &lt;span class=fill&gt;одной упрямой идеи&lt;/span&gt;. Потом её ломаешь, собираешь, снова ломаешь — пока не станет интересно. Не «готово». Интересно. Это разные вещи."></p></div>
+        <p class="t_who" data-en="Every game starts with &lt;span class=fill&gt;a single idea&lt;/span&gt; and gets reworked until it is genuinely fun to play." data-ru="Каждая игра начинается с &lt;span class=fill&gt;одной идеи&lt;/span&gt; и переделывается, пока в неё не станет по-настоящему интересно играть."></p></div>
         <div class="gears"><img class="g1" src="img/gear.png" alt=""><img class="g2" src="img/gear.png" alt=""><img class="g3" src="img/gear.png" alt=""></div></div>
       <div class="row3 flip io"><div class="lines"><i></i><i></i><i></i></div><div><h4 class="h_who" data-en="Honest" data-ru="Честные"></h4>
-        <p class="t_who" data-en="No ads leaping out of nowhere. You watch one &lt;span class=fill&gt;only if you choose to&lt;/span&gt;, for the bonus. And games you can't finish without paying . . . we simply don't make those." data-ru="Никакой рекламы, выпрыгивающей из ниоткуда. Ролик — &lt;span class=fill&gt;только если сам захочешь&lt;/span&gt;, ради бонуса. А игры, которые не пройти без денег... мы таких просто не делаем."></p></div></div>
+        <p class="t_who" data-en="No forced ads: you watch one &lt;span class=fill&gt;only if you want&lt;/span&gt; the bonus. And no games you can't finish without paying." data-ru="Никакой навязчивой рекламы: ролик смотришь, &lt;span class=fill&gt;только если сам хочешь&lt;/span&gt; бонус. И никаких игр, которые нельзя пройти без вложений."></p></div></div>
       <div class="row3 io"><div><h4 class="h_who" data-en="Stubborn" data-ru="Упрямые"></h4>
-        <p class="t_who" data-en="A boot two pixels off the plank. Fixed. Fixed again — and once more, quietly, at night. That's how a game &lt;span class=fill&gt;stops looking like an ad&lt;/span&gt; and starts looking like itself." data-ru="Ботинок на два пикселя мимо доски. Исправлено. Исправлено снова — и ещё раз, ночью, без свидетелей. Так игра &lt;span class=fill&gt;перестаёт быть похожей на рекламу&lt;/span&gt; и становится похожей на себя."></p></div>
+        <p class="t_who" data-en="We polish the details few people will notice. They are what makes a game &lt;span class=fill&gt;feel made with care&lt;/span&gt;." data-ru="Мы доводим детали, которые мало кто заметит. Именно из них складывается ощущение, что игра &lt;span class=fill&gt;сделана с душой&lt;/span&gt;."></p></div>
         <img class="jk" src="img/jackal.png" alt=""></div>
     </div>
     <div class="bigside" id="bigside"></div>
@@ -290,11 +278,11 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
 <section id="contact" class="contact">
   <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Contact" data-ru="Связь">Contact</h2></div>
-  <p class="t_who io" style="display:inline-block" data-en="Testers, press, an idea, a bug you can't unsee . . . write. Every letter gets read." data-ru="Тестерам, прессе, с идеей или с багом, который уже не развидеть... пишите. Каждое письмо прочитаем."></p><br>
+  <p class="t_who io" style="display:inline-block" data-en="Testers, press, ideas or bugs, write to us:" data-ru="Тестерам, прессе, с идеями и багами пишите:"></p><br>
   <a class="mail" href="mailto:illibes.studio@gmail.com">illibes.studio@gmail.com</a>
 </section>
 
-<footer><span>© 2026 Illibes Studio</span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot — privacy policy" data-ru="Pump &amp; Shoot — политика конфиденциальности"></a></footer>
+<footer><span>© 2026 Illibes Studio</span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot · privacy policy" data-ru="Pump &amp; Shoot · политика конфиденциальности"></a></footer>
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="js/three.min.js"></script>
@@ -302,36 +290,35 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
 <script>
 const GAMES = [
   { n: { en: "Bullet Bastion", ru: "Bullet Bastion" }, g: { en: "3D tower defense · heroes", ru: "3D башенная защита · герои" }, s: "dev",
-    d: { en: "The towers here aren't guns. They're <span class=fill>heroes</span> — and every shot was carried from the forge by hand. Lose the road, lose the wall. Simple . . . almost.",
-         ru: "Башни здесь — не пушки. Это <span class=fill>герои</span>, и каждый их выстрел кто-то донёс из кузни на руках. Потеряешь дорогу — потеряешь стену. Всё просто. Почти." },
+    d: { en: "Tower defense where the towers are <span class=fill>heroes</span>. Each has a weapon and skills of their own, and ammo has to be hauled from the forge. Cut the supply line and the defense goes quiet.",
+         ru: "Башенная защита, где вместо пушек стоят <span class=fill>герои</span>. У каждого своё оружие и навыки, а патроны приходится подвозить из кузницы. Перережут снабжение, и оборона замолчит." },
     ico: '<path d="M14 56h36M20 56l4-30h16l4 30M26 26l-2-8h16l-2 8M24 18h16M32 10v8M27 13h10"/><circle cx="21" cy="40" r="4"/><circle cx="43" cy="40" r="4"/><path d="M25 40h14"/>' },
   { n: { en: "Last Train", ru: "Последний поезд" }, g: { en: "3D roguelite · story", ru: "3D роглайт · сюжет" }, s: "dev",
-    d: { en: "A fog came, and people fell asleep in it. For good. You drive <span class=fill>the last train</span> out. Who gets a seat is yours to decide — by the things strangers carry, by small details — and then you keep the carriages from turning on each other... for as long as you can.",
-         ru: "Пришёл туман, и люди в нём уснули. Насовсем. Ты ведёшь <span class=fill>последний поезд</span>. Кого взять — решать тебе: по вещам, по мелочам, по чужим историям. А потом держать вагоны, чтобы не перегрызлись... сколько получится." },
+    d: { en: "A fog that puts people to sleep forever has covered the city. You drive <span class=fill>the last train</span> and decide who comes aboard. Belongings tell the passengers' stories, while the carriages slowly fill with conflicts of their own.",
+         ru: "Город накрыл туман, от которого люди засыпают навсегда. Ты ведёшь <span class=fill>последний поезд</span> и решаешь, кого взять на борт. По вещам пассажиров узнаёшь их истории, а в вагонах тем временем зреют свои конфликты." },
     ico: '<path d="M8 44h48M10 50h44"/><rect x="14" y="22" width="22" height="18" rx="2"/><path d="M36 28h12l6 8v4H36M18 22v-6h8v6M40 30h6"/><circle cx="20" cy="44" r="3"/><circle cx="30" cy="44" r="3"/><circle cx="46" cy="44" r="3"/><path d="M22 12c2-3 6-3 8 0"/>' },
   { n: { en: "Lighthouse", ru: "Маяк" }, g: { en: "3D ambient · night sea", ru: "3D эмбиент · ночное море" }, s: "proto",
-    d: { en: "Night. Fog. A light turning slowly. Ships find their way by it — and so does everything else that <span class=fill>answers the beam</span>. Some of it is very large. Some of it is not a ship.",
-         ru: "Ночь. Туман. Медленно поворачивается свет. По нему находят дорогу корабли — и всё остальное, что <span class=fill>откликается на луч</span>. Кое-что очень большое. Кое-что — совсем не корабль." },
+    d: { en: "You are the lighthouse keeper. At night you guide ships through the fog and watch the sea, because ships are not the only thing drawn to the light. A calm game with <span class=fill>an uneasy depth</span>.",
+         ru: "Ты смотритель маяка. Ночью ведёшь корабли через туман и следишь за морем: на свет приходят не только суда. Спокойная игра с <span class=fill>тревожной глубиной</span>." },
     ico: '<path d="M26 54l3-30h6l3 30M24 24h16M27 24v-6h10v6M32 18v-6M29 12h6"/><path d="M38 16l18-6M38 20l18 6"/><path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/>' },
   { n: { en: "New Dawn", ru: "New Dawn" }, g: { en: "Idle builder · post-apocalypse", ru: "Idle-стройка · постапокалипсис" }, s: "dev",
-    d: { en: "After the Great Ash there was only dust. Then a shelter. A bunker, a caravan, a raid, another bunker. Handful by handful you <span class=fill>bring a dead land back</span> — a quiet victory, maybe the most honest kind.",
-         ru: "После Великого Пепла осталась только пыль. Потом — Убежище. Бункер, караван, налёт, ещё один бункер. Горсть за горстью ты <span class=fill>возвращаешь мёртвую землю</span>. Тихая победа. Может быть, самая честная." },
+    d: { en: "The world after the Great Ash. Clear the wasteland, build a shelter, turn old bunkers into outposts, trade or fight with raiders. One goal: <span class=fill>bring the land back to life</span>.",
+         ru: "Мир после Великого Пепла. Расчищаешь пустошь, строишь Убежище, превращаешь старые бункеры в форпосты, торгуешь или воюешь с рейдерами. Цель одна: <span class=fill>вернуть земле жизнь</span>." },
     ico: '<path d="M6 46h52"/><path d="M20 46a12 12 0 0 1 24 0"/><path d="M32 22v-6M18 28l-4-4M46 28l4-4M12 38H6M58 38h-6"/><path d="M10 54h12M30 54h24"/><rect x="40" y="36" width="8" height="10"/><path d="M38 36l6-5 6 5"/>' },
   { n: { en: "Predel", ru: "Предел" }, g: { en: "Car jumps · crash physics", ru: "Прыжки машин · физика краша" }, s: "proto",
-    d: { en: "Ramp. Sky. Ground. Snow that swallows the wheels, sand that won't let go — and a car that <span class=fill>bends exactly where it hit</span>. Every jump is a question. Not every answer lands.",
-         ru: "Трамплин. Небо. Земля. Снег, в котором тонут колёса, песок, который не отпускает, — и машина, что <span class=fill>мнётся ровно там, где ударилась</span>. Каждый прыжок — вопрос. Не каждый ответ приземляется." },
+    d: { en: "Car jumps off ramps and cliffs. Snow, sand and mud each handle differently, and the body <span class=fill>dents where it hits</span>. The longer the jump, the bigger the landing.",
+         ru: "Прыжки на машинах с трамплинов и обрывов. Снег, песок и грязь ведут себя по-разному, а кузов <span class=fill>мнётся там, где ударился</span>. Чем дальше прыжок, тем эффектнее приземление." },
     ico: '<path d="M4 50h20l18-14h18"/><path d="M28 31l12-5 7 4-1 7-16 4-4-4z"/><circle cx="31" cy="40" r="3"/><circle cx="45" cy="36" r="3"/><path d="M14 30l6 2M12 36l7 1M16 24l5 4"/>' },
   { n: { en: "Handcar Workshop", ru: "Мастерская дрезины" }, g: { en: "Merge · auto-runs", ru: "Мердж · авто-забеги" }, s: "proto",
-    d: { en: "The same handcar, only quieter. Bolt guns to the deck, <span class=fill>merge them on the move</span>, watch whether the ram holds... or doesn't. How far into the horde? Let it run.",
-         ru: "Та же дрезина, только тише. Крепишь стволы на палубу, <span class=fill>сливаешь их на ходу</span>, смотришь, держит ли таран... или уже нет. Как далеко в орду? Отпусти — и узнаешь." },
+    d: { en: "The Pump &amp; Shoot handcar as a merge game. Place guns on the deck, <span class=fill>combine matching ones</span> into stronger weapons and send the handcar into the horde. How far it gets depends on your build.",
+         ru: "Дрезина из Pump &amp; Shoot в формате мерджа. Ставишь оружие на палубу, <span class=fill>объединяешь одинаковые стволы</span> в более сильные и отправляешь дрезину в орду. Как далеко она доедет, зависит от сборки." },
     ico: '<rect x="10" y="30" width="44" height="12" rx="2"/><path d="M16 30v-8h10v8M30 30v-12h10v12M44 30v-6h6v6"/><circle cx="18" cy="46" r="4"/><circle cx="46" cy="46" r="4"/><path d="M34 14l2-4 2 4M33 12h6"/>' },
   { n: { en: "Afterfall", ru: "Afterfall" }, g: { en: "Survival strategy", ru: "Стратегия выживания" }, s: "pause",
-    d: { en: "A camp after the collapse. Houses to search, walls to raise. The dead beyond the fence are bad. <span class=fill>The winter is worse</span>. Paused for now — not forgotten.",
-         ru: "Лагерь после краха. Дома, которые надо обыскать, стены, которые надо поднять. Мертвецы за забором — это плохо. <span class=fill>Зима хуже</span>. Сейчас на паузе. Не забыта." },
+    d: { en: "A survival strategy after the collapse. Scavenge the town, build a camp and walls, and get ready for <span class=fill>a winter deadlier than the dead</span>. Currently on pause.",
+         ru: "Стратегия выживания после краха. Обыскиваешь город, строишь лагерь и укрепления, готовишься к <span class=fill>зиме, которая опаснее мертвецов</span>. Проект на паузе." },
     ico: '<path d="M6 52h52"/><path d="M12 52V34l8-6 8 6v18M36 52V26l10-8 10 8v26"/><path d="M18 44h4v8h-4zM44 32h4v6h-4z"/><path d="M28 18c2-4 6-4 8 0M24 12c4-6 12-6 16 0"/>' },
 ];
 const ST = { dev: { en: "In development", ru: "В разработке" }, proto: { en: "Prototype", ru: "Прототип" }, pause: { en: "On pause", ru: "На паузе" } };
-const SMOKE = { en: [["YOU ARE", "IN THE", "PLACE"], ["WHERE", "GAMES", "BEGIN"]], ru: [["ТЫ ПРИШЁЛ", "ТУДА,", "КУДА НАДО"], ["ЗДЕСЬ", "РОЖДАЮТСЯ", "ИГРЫ"]] };
 const CLAIM = { en: "small games · made in earnest", ru: "маленькие игры · сделанные всерьёз" };
 const SIDE = { en: "Play<br><b>the next</b><br>one", ru: "Играй<br><b>в следующую</b>" };
 
@@ -347,15 +334,6 @@ function buildGrid() {
       <div class="st ${g.s === "pause" ? "paused" : ""}">${ST[g.s][lang]}</div></article>`).join("");
 }
 
-function smoke() {
-  const [a, b] = SMOKE[lang];
-  const p1 = document.querySelector("#smoke .p1"), p2 = document.querySelector("#smoke .p2");
-  let k = 0;
-  p1.innerHTML = a.map(l => [...l].map(c => `<span style="animation-delay:${(2.6 + (k++) * .09).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("")).join("<br>");
-  k = 0;
-  p2.innerHTML = b.map(l => [...l].map(c => `<span style="animation-delay:${(6.4 + (k++) * .07).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("")).join("<br>");
-}
-
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-en]").forEach(el => {
@@ -366,7 +344,7 @@ function render() {
   document.querySelectorAll(".glowtxt[data-sp]").forEach(el => el.innerHTML = spanize(el.dataset.sp, +el.dataset.delay, .05));
   document.getElementById("claim").innerHTML = spanize(CLAIM[lang], 2.6, .03);
   document.getElementById("bigside").innerHTML = SIDE[lang];
-  buildGrid(); smoke(); observe();
+  buildGrid(); observe();
   document.getElementById("lang").textContent = lang === "en" ? "RU" : "EN";
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
