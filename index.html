@@ -8,124 +8,209 @@
 <meta property="og:title" content="Illibes Studio">
 <meta property="og:description" content="Small independent mobile games. Pump & Shoot and what comes next.">
 <meta property="og:image" content="https://illibes.github.io/pumpshoot/shot2.jpg">
-<link rel="icon" href="img/wolf.png">
+<link rel="icon" href="img/jackal.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=KoHo:wght@300;400;500;600&family=Cutive+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=KoHo:wght@300;400;500;600&family=Cutive+Mono&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root { --w: #f4f4f4; --dim: rgba(255,255,255,.55); --faint: rgba(255,255,255,.14); --line: rgba(255,255,255,.85); }
-* { box-sizing: border-box; }
+:root { --blue: #2e9fff; --red: #cc081b; --dim: rgba(255,255,255,.6); --faint: rgba(255,255,255,.14); }
+*, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; background: #000; color: var(--w); font-family: "KoHo", system-ui, sans-serif; font-weight: 400; letter-spacing: .04em; -webkit-font-smoothing: antialiased; }
-::-webkit-scrollbar { width: 0; height: 0; }
+body { margin: 0; background: #000; color: #fff; font-family: "KoHo", monospace; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::-webkit-scrollbar { display: none; }
 a { color: inherit; }
 img, video { display: block; max-width: 100%; }
+img { pointer-events: none; }
 
-/* ---------- nav ---------- */
-.nav { position: fixed; inset: 0 0 auto 0; z-index: 20; display: flex; align-items: center; justify-content: space-between; padding: 14px 4vw; background: linear-gradient(#000d, #0000); }
+/* ================= NAV ================= */
+.nav { position: fixed; inset: 0 0 auto 0; z-index: 50; display: flex; align-items: center; justify-content: space-between; padding: 12px 3vw; transition: background .4s; }
+.nav.solid { background: rgba(0,0,0,.82); backdrop-filter: blur(6px); }
 .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-.brand img { width: 54px; filter: drop-shadow(0 0 8px #fff3); }
-.brand .wm { font-family: "Cutive Mono", monospace; line-height: 1.15; font-size: 15px; }
-.brand .wm b { display: block; font-weight: 400; letter-spacing: .62em; text-shadow: 0 0 10px #fff8; }
-.brand .wm span { display: block; letter-spacing: .5em; color: var(--dim); border-top: 1px solid var(--faint); padding-top: 3px; margin-top: 3px; }
-.links { display: flex; gap: 2.4vw; align-items: center; }
-.links a { text-decoration: none; font-size: 17px; letter-spacing: .12em; text-transform: uppercase; opacity: .85; transition: opacity .2s; }
-.links a:hover { opacity: 1; }
-.lang { font-family: "Cutive Mono", monospace; border: 1px solid var(--faint); padding: 4px 9px; cursor: pointer; background: none; color: var(--w); letter-spacing: .15em; }
-.lang:hover { border-color: var(--line); }
+.brand img { width: 46px; filter: drop-shadow(0 0 6px #ffffff55); animation: logo-in 1.4s .2s ease both; }
+@keyframes logo-in { from { opacity: 0; transform: translateY(-10px) scale(.9); filter: drop-shadow(0 0 22px #fff); } }
+.mast__title { margin: 0; font-family: "Cutive Mono", monospace; font-size: 1.25em; font-weight: 500; letter-spacing: .41em; text-transform: uppercase; line-height: 1.2; }
+.mast__text { margin: 0; font-family: "Cutive Mono", monospace; font-size: .9em; letter-spacing: .62em; text-transform: uppercase; color: #ddd; line-height: 1.1; }
+.sep { border: 0; height: 1px; width: 0; margin: 3px 0 4px; background: rgba(255,255,255,.9); opacity: .5; animation: thread 2.15s 1.05s forwards; }
+@keyframes thread { from { width: 0; opacity: .1; } to { width: 7.2em; opacity: .6; } }
+.glowtxt span { display: inline-block; animation: letter-glow 2.4s ease-in both; white-space: pre; }
+@keyframes letter-glow {
+  0%   { opacity: 0; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 7px #fff, -1px 0 7px #fff, -1px 0 7px #fff; }
+  66%  { opacity: 1; text-shadow: 0 0 2px #fff, 0 0 5px #fff, 0 0 7px #fff, -1px 0 7px #fff, -1px 0 7px #fff; }
+  77%  { opacity: 1; }
+  100% { opacity: .92; text-shadow: 0 32px 20px rgba(145,255,255,0); }
+}
+.links { display: flex; align-items: center; gap: 6px; font-family: "KoHo", monospace; }
+.links a { color: #f7f5f5; text-decoration: none; font-size: 21px; padding: 10px 14px; text-transform: uppercase; transition: color .2s ease-in; }
+.links a::after { content: ""; display: block; margin: 4px auto 0; width: 0; height: 2px; background: #fff; opacity: 0; transition: width .6s, opacity .8s; }
+.links a:hover { color: var(--red); }
+.links a:hover::after { width: 100%; opacity: 1; }
+.lang { margin-left: 10px; font-family: "Cutive Mono", monospace; font-size: 15px; letter-spacing: .3em; border: 1px solid var(--faint); background: none; color: #fff; padding: 6px 6px 6px 10px; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
+.lang:hover { border-color: #fff; box-shadow: 0 0 12px #ffffff44; }
 
-/* ---------- hero ---------- */
-.hero { position: relative; height: 100vh; min-height: 560px; overflow: hidden; display: flex; align-items: center; }
+/* ================= HERO ================= */
+.hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
 #waves { position: absolute; inset: 0; }
-.hero::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 30% 50%, #0000 0%, #000b 75%), linear-gradient(#0000 70%, #000); pointer-events: none; }
-.hero-in { position: relative; z-index: 2; padding: 0 8vw; width: 100%; display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; align-items: center; }
-.big { font-weight: 300; font-size: clamp(44px, 8vw, 118px); line-height: 1.02; letter-spacing: .14em; text-transform: uppercase; color: transparent; -webkit-text-stroke: 1px #ffffff55; margin: 0; }
-.big em { font-style: normal; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 24px #fff5; }
-.lead { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.7; color: var(--dim); max-width: 520px; }
-.lead b { color: var(--w); font-weight: 500; }
-.scroll { position: absolute; left: 50%; bottom: 26px; z-index: 3; transform: translateX(-50%); font-family: "Cutive Mono", monospace; font-size: 13px; letter-spacing: .4em; color: var(--dim); text-decoration: none; animation: bob 2.4s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translate(-50%, 6px); } }
+.hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #000c 0%, #0005 45%, #0000 70%), linear-gradient(#0000 75%, #000 100%); }
+.hero-in { position: relative; z-index: 2; height: 100%; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 70px 6vw 0; }
+.emblem { text-align: center; }
+.emblem img { width: min(300px, 46vw); margin: 0 auto; animation: emblem 3.2s .4s ease both, breathe 6s 3.6s ease-in-out infinite; }
+@keyframes emblem { 0% { opacity: 0; filter: drop-shadow(0 0 40px #fff) blur(6px); transform: scale(.94); } 60% { opacity: 1; filter: drop-shadow(0 0 22px #fffa) blur(0); } 100% { opacity: 1; filter: drop-shadow(0 0 8px #fff5); transform: none; } }
+@keyframes breathe { 50% { filter: drop-shadow(0 0 18px #fff8); } }
+.emblem .claim { margin-top: 28px; font-family: "Cutive Mono", monospace; letter-spacing: .3em; text-transform: uppercase; color: #cfcfcf; font-size: 15px; }
+/* the smoky phrase (letters dissolve, then the second phrase condenses) */
+.smoke { position: relative; height: 330px; font: 300 clamp(46px, 6.3vw, 92px) "KoHo", sans-serif; letter-spacing: .12em; text-align: center; line-height: 1.25; color: transparent; }
+.smoke .ph { position: absolute; inset: 0; }
+.smoke span { display: inline-block; text-shadow: 0 0 0 #f5f5f5; }
+.smoke .p1 span { animation: smoky 5s both; }
+.smoke .p1 span:nth-child(even) { animation-name: smoky-mirror; }
+.smoke .p2 span { opacity: 0; animation: condense 3.2s both; }
+@keyframes smoky { 60% { text-shadow: 0 0 40px #f5f5f5; } to { transform: translate3d(15rem, -8rem, 0) rotate(-40deg) skewX(70deg) scale(1.5); text-shadow: 0 0 20px #f5f5f5; opacity: 0; } }
+@keyframes smoky-mirror { 60% { text-shadow: 0 0 40px #f5f5f5; } to { transform: translate3d(18rem, -8rem, 0) rotate(-40deg) skewX(-70deg) scale(2); text-shadow: 0 0 20px #f5f5f5; opacity: 0; } }
+@keyframes condense { from { opacity: 0; transform: translate3d(-6rem, 3rem, 0) skewX(30deg) scale(1.6); text-shadow: 0 0 40px #f5f5f5; } 70% { opacity: 1; text-shadow: 0 0 18px #f5f5f5; } to { opacity: 1; transform: none; text-shadow: 0 0 0 #f5f5f5; } }
+.scroll { position: absolute; left: 50%; bottom: 24px; z-index: 3; transform: translateX(-50%); width: 26px; height: 42px; border: 2px solid #ffffffaa; border-radius: 14px; }
+.scroll::after { content: ""; position: absolute; left: 50%; top: 8px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: #fff; animation: wheel 1.8s infinite; }
+@keyframes wheel { to { transform: translateY(14px); opacity: 0; } }
 
-/* ---------- framed title (the "Who we are?" box) ---------- */
-section { padding: 90px 8vw; position: relative; }
-.frame { position: relative; display: inline-block; padding: 26px 70px; margin: 0 0 54px; }
-.frame h2 { margin: 0; font-weight: 400; font-size: clamp(30px, 3.6vw, 50px); letter-spacing: .2em; font-variant: small-caps; }
-.frame .tl { position: absolute; left: 0; top: 14px; bottom: 0; border-left: 2px solid var(--line); border-bottom: 2px solid var(--line); width: 52%; pointer-events: none; }
-.frame .tr { position: absolute; right: 0; top: 0; height: calc(100% - 18px); width: 30%; border-top: 2px solid var(--line); border-right: 2px solid var(--line); pointer-events: none; }
-.caps { font-variant: small-caps; letter-spacing: .3em; font-size: 26px; font-weight: 500; margin: 0 0 6px; }
-.dim { color: var(--dim); }
+/* ================= SECTIONS ================= */
+section { position: relative; padding: 110px 7vw 90px; }
+.bgwaves { position: absolute; inset: 0; z-index: 0; opacity: .55; }
+section > *:not(.bgwaves) { position: relative; z-index: 1; }
+.panel { background: rgba(0,0,0,.5); }
 
-/* ---------- featured game ---------- */
-.feat { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(260px, .65fr); gap: 4vw; align-items: start; }
-.tag { display: inline-block; font-family: "Cutive Mono", monospace; font-size: 13px; letter-spacing: .25em; text-transform: uppercase; border: 1px solid var(--line); padding: 5px 12px; margin-right: 8px; margin-bottom: 8px; }
+/* framed title: the rectangle is drawn by a dash, then splits into the gapped frame */
+.frame { position: relative; width: min(560px, 100%); height: 90px; margin: 0 0 40px; }
+.frame svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.frame rect { fill: transparent; stroke: #fefefe; stroke-width: 4px; stroke-dasharray: 0 1400; stroke-dashoffset: 1400; transition: stroke-dashoffset 2.7s, stroke-dasharray 1.3s; }
+.on .frame rect, .frame.on rect { stroke-dasharray: 560 120; stroke-dashoffset: 0; }
+.frame h2 { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; margin: 0; font-family: "Cutive Mono", monospace; font-weight: 400; font-size: clamp(22px, 2.6vw, 34px); letter-spacing: .21em; text-transform: uppercase; white-space: nowrap; }
+.frame h2 span { opacity: 0; }
+.on .frame h2 span, .frame.on h2 span { display: inline-block; white-space: pre; animation: letter-glow 2.4s ease-in both; }
+
+/* headings with the radial "light from below" reveal */
+.h_who { font-family: "Raleway", sans-serif; font-weight: 500; font-size: 1.9em; letter-spacing: 8px; font-variant: small-caps; margin: 0 0 8px;
+  background: 50% 100% / 50% 50% no-repeat radial-gradient(ellipse at bottom, #fff 0%, #fafafa, transparent, transparent);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.on .h_who, .h_who.on { animation: reveal 4s ease-in-out forwards .2s, glow 2.5s linear 2s; }
+@keyframes reveal { to { background-size: 300% 300%; } }
+@keyframes glow { 40% { text-shadow: 0 0 8px #fff; } }
+/* body text: wipes in from the left with a soft glow, key words turn blue */
+.t_who { font-family: "KoHo", monospace; font-weight: 400; font-size: 18px; letter-spacing: 1px; line-height: 1.75;
+  background: 0% 100% / 0% 100% no-repeat radial-gradient(circle at bottom, #fff 100%, #fff, transparent, transparent);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.on .t_who, .t_who.on { animation: reveal1 3.5s forwards .4s, glow1 3s linear 3.9s forwards; }
+@keyframes reveal1 { 0% { text-shadow: 5px 5px 3px #fff; } 70% { text-shadow: 0 0 3px #fff; } 90%, 100% { background-size: 100% 100%; text-shadow: none; } }
+@keyframes glow1 { 0% { background-size: 100% 100%; } 40% { text-shadow: 0 0 15px #fff; color: #fff; background-size: 100% 100%; } 100% { background: none; color: #fff; } }
+.fill { display: inline; }
+.on .fill { animation: change 2s ease-in-out both 4.4s; }
+.on .fill:nth-of-type(2) { animation-delay: 4.9s; }
+.on .fill:nth-of-type(3) { animation-delay: 5.4s; }
+@keyframes change { to { background: none; color: var(--blue); text-shadow: 0 0 12px #2e9fff66; } }
+
+/* ================= PUMP & SHOOT ================= */
+.feat { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(250px, .55fr); gap: 4.5vw; align-items: start; }
+.ps-head { display: flex; align-items: center; gap: 22px; margin-bottom: 20px; }
+.ps-head img { width: 96px; border-radius: 22px; box-shadow: 0 0 0 1px var(--faint), 0 0 30px #ffffff18; }
+.tags { margin-top: 6px; }
+.tag { display: inline-block; font-family: "Cutive Mono", monospace; font-size: 13px; letter-spacing: .22em; text-transform: uppercase; border: 1px solid #fff; padding: 5px 11px; margin: 0 8px 8px 0; }
 .tag.solid { background: #fff; color: #000; }
-.ps-head { display: flex; align-items: center; gap: 20px; margin-bottom: 18px; }
-.ps-head img { width: 92px; border-radius: 22px; box-shadow: 0 0 0 1px var(--faint); }
-.ps-head h3 { margin: 0; font-size: clamp(30px, 3vw, 44px); font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
-.ps-text { font-size: 19px; line-height: 1.75; color: #ddd; max-width: 760px; }
-.facts { list-style: none; padding: 0; margin: 26px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 28px; }
-.facts li { padding-left: 22px; position: relative; color: #cfcfcf; line-height: 1.5; }
-.facts li::before { content: ""; position: absolute; left: 0; top: .62em; width: 10px; height: 2px; background: #fff; }
-.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 30px; }
-.shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: grayscale(1) contrast(1.05) brightness(.9); transition: filter .5s, transform .5s; cursor: zoom-in; }
-.shots img:hover { filter: none; transform: scale(1.015); }
-.phone { border: 2px solid var(--line); border-radius: 34px; padding: 12px; background: #050505; box-shadow: 0 0 60px #ffffff12; position: sticky; top: 100px; }
-.phone video { width: 100%; border-radius: 22px; aspect-ratio: 9/16; object-fit: cover; background: #111; }
-.btns { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-.btn { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; padding: 14px 26px; border: 2px solid var(--line); letter-spacing: .18em; text-transform: uppercase; font-size: 15px; transition: background .25s, color .25s; }
-.btn:hover { background: #fff; color: #000; }
-.btn.off { opacity: .5; pointer-events: none; }
+.facts { list-style: none; padding: 0; margin: 26px 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 30px; font-family: "Cutive Mono", monospace; font-size: 15px; letter-spacing: .06em; color: #d0d0d0; }
+.facts li { position: relative; padding-left: 24px; opacity: 0; transform: translateX(-12px); transition: opacity .8s, transform .8s; }
+.facts li::before { content: ""; position: absolute; left: 0; top: .6em; width: 12px; height: 2px; background: #fff; box-shadow: 0 0 6px #fff; }
+.on .facts li { opacity: 1; transform: none; }
+.on .facts li:nth-child(2) { transition-delay: .15s; } .on .facts li:nth-child(3) { transition-delay: .3s; } .on .facts li:nth-child(4) { transition-delay: .45s; } .on .facts li:nth-child(5) { transition-delay: .6s; } .on .facts li:nth-child(6) { transition-delay: .75s; }
+.btns { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0; }
+.btn { position: relative; display: inline-block; text-decoration: none; padding: 14px 28px; font-family: "KoHo", monospace; font-size: 17px; letter-spacing: .2em; text-transform: uppercase; color: #fff; overflow: hidden; }
+.btn svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.btn rect { fill: transparent; stroke: #fff; stroke-width: 3px; stroke-dasharray: 140 520; stroke-dashoffset: -340; transition: stroke-dashoffset .7s, stroke-dasharray .7s; }
+.btn:hover rect { stroke-dasharray: 760; stroke-dashoffset: 0; }
+.btn:hover { color: #fff; text-shadow: 0 0 10px #fff; }
+.btn.off { opacity: .45; pointer-events: none; }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.shots div { overflow: hidden; cursor: zoom-in; position: relative; }
+.shots img { width: 100%; aspect-ratio: 16/9; object-fit: cover; filter: grayscale(1) contrast(1.08) brightness(.85); transform: scale(1.04); transition: filter .7s, transform .9s; }
+.shots div:hover img { filter: none; transform: scale(1); }
+.shots div::after { content: ""; position: absolute; inset: 0; border: 1px solid #ffffff22; transition: border-color .5s; }
+.shots div:hover::after { border-color: #fff; }
+.phone { position: sticky; top: 110px; border: 2px solid #fff; border-radius: 36px; padding: 12px; background: #050505; box-shadow: 0 0 50px #ffffff1c; animation: float 7s ease-in-out infinite; }
+@keyframes float { 50% { transform: translateY(-10px); box-shadow: 0 0 70px #ffffff30; } }
+.phone video { width: 100%; aspect-ratio: 9/16; object-fit: cover; border-radius: 24px; background: #111; }
 
-/* ---------- upcoming grid ---------- */
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 22px; }
-.card { position: relative; border: 1px solid var(--faint); padding: 30px 26px 26px; min-height: 300px; display: flex; flex-direction: column; background: linear-gradient(160deg, #0d0d0d, #000 60%); transition: border-color .3s, transform .3s; overflow: hidden; }
-.card:hover { border-color: var(--line); transform: translateY(-4px); }
-.card svg { width: 64px; height: 64px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 22px; opacity: .92; }
-.card h4 { margin: 0 0 4px; font-size: 24px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; }
-.card .genre { font-family: "Cutive Mono", monospace; font-size: 13px; letter-spacing: .18em; color: var(--dim); text-transform: uppercase; margin-bottom: 14px; }
-.card p { margin: 0 0 20px; color: #c9c9c9; line-height: 1.65; flex: 1; }
-.card .st { font-family: "Cutive Mono", monospace; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--dim); }
-.card .st::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #fff; margin-right: 10px; vertical-align: 1px; box-shadow: 0 0 8px #fff; animation: pulse 2.2s infinite; }
-.card .st.paused::before { background: #666; box-shadow: none; animation: none; }
-@keyframes pulse { 50% { opacity: .25; } }
-.card .num { position: absolute; right: 18px; top: 10px; font-size: 90px; font-weight: 300; color: #ffffff08; line-height: 1; }
+/* ================= COMING ================= */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 24px; }
+.card { position: relative; padding: 30px 26px 24px; min-height: 330px; display: flex; flex-direction: column; background: rgba(0,0,0,.62); border: 1px solid #ffffff1a; overflow: hidden; transition: border-color .4s, transform .4s, box-shadow .4s; }
+.card:hover { border-color: #fff; transform: translateY(-5px); box-shadow: 0 0 30px #ffffff22; }
+.card::before { content: ""; position: absolute; left: -60%; top: 0; width: 40%; height: 100%; background: linear-gradient(100deg, #0000, #ffffff14, #0000); transform: skewX(-20deg); transition: left .9s; }
+.card:hover::before { left: 130%; }
+.card .ico { width: 70px; height: 70px; margin-bottom: 20px; stroke: #fff; fill: none; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 4px #ffffff66); }
+.card .ico * { stroke-dasharray: 320; stroke-dashoffset: 320; }
+.card.on .ico * { animation: dash 3s ease forwards; }
+.card:hover .ico { animation: wob 1.2s ease; }
+@keyframes dash { to { stroke-dashoffset: 0; } }
+@keyframes wob { 30% { transform: rotate(-6deg) scale(1.08); } 60% { transform: rotate(4deg); } }
+.card .h_who { font-size: 1.55em; letter-spacing: 6px; }
+.genre { font-family: "Cutive Mono", monospace; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); margin-bottom: 14px; }
+.card .t_who { font-size: 16px; flex: 1; margin: 0 0 18px; }
+.st { font-family: "Cutive Mono", monospace; font-size: 12px; letter-spacing: .25em; text-transform: uppercase; color: var(--dim); }
+.st::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 10px var(--blue); margin-right: 10px; vertical-align: 1px; animation: pulse 2s infinite; }
+.st.paused::before { background: #555; box-shadow: none; animation: none; }
+@keyframes pulse { 50% { opacity: .2; } }
+.num { position: absolute; right: 14px; top: 4px; font: 300 96px "KoHo"; color: #ffffff0a; line-height: 1; transition: color .4s; }
+.card:hover .num { color: #ffffff1f; }
 
-/* ---------- about / contact ---------- */
-.about { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4vw; }
-.about p { color: #c9c9c9; line-height: 1.75; font-size: 18px; margin: 0; }
-.contact { text-align: center; padding-bottom: 120px; }
-.mail { font-size: clamp(22px, 3vw, 40px); letter-spacing: .12em; text-decoration: none; border-bottom: 1px solid var(--faint); padding-bottom: 6px; transition: border-color .3s; }
-.mail:hover { border-color: #fff; }
-footer { border-top: 1px solid var(--faint); padding: 26px 8vw; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: "Cutive Mono", monospace; font-size: 13px; color: var(--dim); letter-spacing: .1em; }
-footer a { text-decoration: none; }
-footer a:hover { color: #fff; }
+/* ================= ABOUT ================= */
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
+.row3 { display: grid; grid-template-columns: 1fr 110px; gap: 24px; align-items: center; margin-bottom: 40px; }
+.row3.flip { grid-template-columns: 110px 1fr; }
+.gears { position: relative; width: 110px; height: 110px; }
+.gears img { position: absolute; }
+.g1 { width: 70px; left: 6px; top: 26px; animation: spin 6s linear infinite; }
+.g2 { width: 44px; left: 66px; top: 6px; animation: spin 4s linear infinite reverse; }
+.g3 { width: 34px; left: 64px; top: 68px; animation: spin 3s linear infinite reverse; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.jk { width: 92px; margin: 0 auto; animation: breathe 5s ease-in-out infinite; filter: drop-shadow(0 0 6px #fff5); }
+.lines { position: relative; width: 100px; height: 80px; margin: 0 auto; }
+.lines i { position: absolute; left: 12px; width: 76px; height: 3px; background: #fff; box-shadow: 0 0 8px #fff; transform: rotate(-38deg); transform-origin: left; opacity: 0; animation: slash 3.6s infinite; }
+.lines i:nth-child(1) { top: 62px; } .lines i:nth-child(2) { top: 52px; left: 28px; animation-delay: .25s; } .lines i:nth-child(3) { top: 42px; left: 44px; animation-delay: .5s; }
+@keyframes slash { 0% { opacity: 0; width: 0; } 25% { opacity: 1; width: 60px; } 70% { opacity: 1; width: 60px; } 100% { opacity: 0; width: 60px; } }
+.bigside { font: 300 clamp(40px, 5vw, 78px) "KoHo"; letter-spacing: .14em; line-height: 1.3; text-align: center; color: transparent; -webkit-text-stroke: 1px #ffffff40; text-transform: uppercase; }
+.bigside b { font-weight: 300; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 0 18px #fff6; }
 
-/* ---------- reveal ---------- */
-.rv { opacity: 0; transform: translateY(26px); transition: opacity .9s ease, transform .9s ease; }
-.rv.on { opacity: 1; transform: none; }
+/* ================= CONTACT / FOOTER ================= */
+.contact { text-align: center; padding-bottom: 130px; }
+.contact .frame { margin: 0 auto 40px; }
+.mail { display: inline-block; font-family: "Cutive Mono", monospace; font-size: clamp(20px, 3vw, 40px); letter-spacing: .14em; text-decoration: none; padding: 6px 4px; transition: color .3s, text-shadow .3s; }
+.mail::after { content: ""; display: block; height: 2px; width: 0; margin: 8px auto 0; background: #fff; transition: width .7s; }
+.mail:hover { color: var(--blue); text-shadow: 0 0 14px #2e9fff88; }
+.mail:hover::after { width: 100%; }
+footer { position: relative; z-index: 1; border-top: 1px solid var(--faint); padding: 26px 7vw; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-family: "Cutive Mono", monospace; font-size: 13px; color: var(--dim); letter-spacing: .1em; }
+footer a { text-decoration: none; } footer a:hover { color: #fff; }
 
-/* ---------- lightbox ---------- */
-.lb { position: fixed; inset: 0; background: #000e; z-index: 50; display: none; align-items: center; justify-content: center; padding: 4vw; cursor: zoom-out; }
-.lb.on { display: flex; }
-.lb img { max-height: 92vh; box-shadow: 0 0 0 1px var(--faint); }
+.lb { position: fixed; inset: 0; z-index: 80; background: #000e; display: none; align-items: center; justify-content: center; padding: 4vw; cursor: zoom-out; }
+.lb.on { display: flex; } .lb img { max-height: 92vh; box-shadow: 0 0 0 1px #fff3; }
 
 @media (max-width: 900px) {
   .hero-in, .feat, .about { grid-template-columns: 1fr; }
+  .hero-in { padding-top: 90px; align-content: center; gap: 10px; }
+  .emblem img { width: 150px; } .emblem .claim { font-size: 11px; margin-top: 14px; }
+  .smoke { height: 190px; }
   .links a:not(.keep) { display: none; }
-  .phone { position: static; max-width: 340px; margin: 0 auto; }
+  .phone { position: static; max-width: 320px; margin: 0 auto; }
   .facts { grid-template-columns: 1fr; }
-  .frame { padding: 20px 40px; }
-  section { padding: 70px 6vw; }
+  section { padding: 80px 6vw 70px; }
+  .bigside { display: none; }
 }
 </style>
 </head>
 <body>
 
-<nav class="nav">
-  <a class="brand" href="#top"><img src="img/wolf.png" alt="Illibes"><div class="wm"><b>ILLIBES</b><span>STUDIO</span></div></a>
+<nav class="nav" id="nav">
+  <a class="brand" href="#top">
+    <img src="img/jackal.png" alt="Illibes Studio">
+    <div><h1 class="mast__title glowtxt" data-sp="ILLIBES" data-delay="1.05">ILLIBES</h1><hr class="sep"><p class="mast__text glowtxt" data-sp="STUDIO" data-delay="1.6">STUDIO</p></div>
+  </a>
   <div class="links">
     <a href="#games" data-en="Games" data-ru="Игры">Games</a>
-    <a href="#soon" data-en="Coming" data-ru="Скоро">Coming</a>
+    <a href="#soon" data-en="Soon" data-ru="Скоро">Soon</a>
     <a href="#about" data-en="About" data-ru="О нас">About</a>
     <a href="#contact" data-en="Contact" data-ru="Связь">Contact</a>
     <button class="lang keep" id="lang">RU</button>
@@ -135,157 +220,184 @@ footer a:hover { color: #fff; }
 <header class="hero" id="top">
   <div id="waves"></div>
   <div class="hero-in">
-    <h1 class="big"><span data-en="We" data-ru="Мы">We</span><br><em data-en="make" data-ru="делаем">make</em><br><span data-en="games" data-ru="игры">games</span></h1>
-    <p class="lead rv" data-en="&lt;b&gt;Illibes Studio&lt;/b&gt; is a tiny independent studio. We build mobile games we want to play ourselves: short sessions, honest progression, no forced ads. The first one is out of the garage — the rest are on the rails." data-ru="&lt;b&gt;Illibes Studio&lt;/b&gt; — маленькая независимая студия. Делаем мобильные игры, в которые хочется играть самим: короткие сессии, честная прокачка, никакой навязчивой рекламы. Первая уже выехала из гаража — остальные на подходе."><b>Illibes Studio</b> is a tiny independent studio. We build mobile games we want to play ourselves: short sessions, honest progression, no forced ads. The first one is out of the garage — the rest are on the rails.</p>
+    <div class="emblem">
+      <img src="img/logo_full.png" alt="Illibes Studio">
+      <div class="claim glowtxt" id="claim"></div>
+    </div>
+    <div class="smoke" id="smoke"><div class="ph p1"></div><div class="ph p2"></div></div>
   </div>
-  <a class="scroll" href="#games">SCROLL</a>
+  <a class="scroll" href="#games" aria-label="scroll"></a>
 </header>
 
-<!-- ======================= PUMP & SHOOT ======================= -->
-<section id="games">
-  <div class="frame rv"><span class="tl"></span><span class="tr"></span><h2 data-en="Our game" data-ru="Наша игра">Our game</h2></div>
-
+<!-- ===================== PUMP & SHOOT ===================== -->
+<section id="games" class="io">
+  <div class="frame"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Our game" data-ru="Наша игра">Our game</h2></div>
   <div class="feat">
-    <div class="rv">
+    <div>
       <div class="ps-head">
-        <img src="pumpshoot/icon.png" alt="Pump &amp; Shoot icon">
-        <div>
-          <h3>Pump &amp; Shoot</h3>
-          <span class="tag solid" data-en="Android" data-ru="Android">Android</span><span class="tag" data-en="Closed test · Google Play soon" data-ru="Закрытый тест · скоро в Google Play">Closed test · Google Play soon</span>
-        </div>
+        <img src="pumpshoot/icon.png" alt="Pump &amp; Shoot">
+        <div><h3 class="h_who" style="font-size:2.3em">Pump &amp; Shoot</h3>
+          <div class="tags"><span class="tag solid">Android</span><span class="tag" data-en="Closed test · Google Play soon" data-ru="Закрытый тест · скоро в Google Play">Closed test</span></div></div>
       </div>
-      <p class="ps-text" data-en="Two survivors, one handcar and a horde that never stops. One of you pumps the lever, the other shoots — drag to aim, ram the ones who get too close, burn the turbo when the tracks go uphill. 150 stations across ten regions, walls you fly down at fifty degrees with the dead pouring from above, bosses that throw rocks — and the zombies they throw." data-ru="Двое выживших, одна дрезина и орда, которая не кончается. Один качает рычаг, второй стреляет — ведёшь пальцем, бьёшь прикладом тех, кто подобрался вплотную, жжёшь турбо на подъёмах. 150 станций в десяти регионах, «стены», с которых летишь вниз под пятьдесят градусов, пока мертвецы сыплются сверху, и боссы, которые швыряют камни — и других зомби.">Two survivors, one handcar and a horde that never stops. One of you pumps the lever, the other shoots — drag to aim, ram the ones who get too close, burn the turbo when the tracks go uphill. 150 stations across ten regions, walls you fly down at fifty degrees with the dead pouring from above, bosses that throw rocks — and the zombies they throw.</p>
+      <p class="t_who" data-en="Two survivors, one handcar and a horde that never stops. One pumps the lever, the other shoots — drag to aim, ram whoever gets too close, burn the turbo uphill. &lt;span class=fill&gt;150 stations&lt;/span&gt;, walls you fly down at fifty degrees while the dead pour from above, and &lt;span class=fill&gt;bosses that throw&lt;/span&gt; rocks — and other zombies — straight at you. Pass the old gun to &lt;span class=fill&gt;a second gunner&lt;/span&gt; and take a fresh one."
+         data-ru="Двое выживших, одна дрезина и орда, которая не кончается. Один качает рычаг, второй стреляет — ведёшь пальцем, бьёшь прикладом тех, кто подобрался вплотную, жжёшь турбо на подъёмах. &lt;span class=fill&gt;150 станций&lt;/span&gt;, «стены», с которых летишь вниз под пятьдесят градусов, пока мертвецы сыплются сверху, и &lt;span class=fill&gt;боссы, которые швыряют&lt;/span&gt; в тебя камни — и других зомби. Прокачанный ствол отдаёшь &lt;span class=fill&gt;второму стрелку&lt;/span&gt;, себе берёшь свежий."></p>
       <ul class="facts">
-        <li data-en="15 guns — from a pistol to a railgun" data-ru="15 стволов — от пистолета до рейлгана">15 guns — from a pistol to a railgun</li>
-        <li data-en="Endless run, Hard, Bridges, Boss rush, Defense" data-ru="Бесконечный заезд, Hard, Мосты, Боссы, Оборона">Endless run, Hard, Bridges, Boss rush, Defense</li>
-        <li data-en="“Two guns”: a second gunner on a stand" data-ru="«На двоих»: второй стрелок на вышке">“Two guns”: a second gunner on a stand</li>
-        <li data-en="Turrets, upgrades, eras after the last station" data-ru="Турели, прокачка, эры после последней станции">Turrets, upgrades, eras after the last station</li>
-        <li data-en="Ads only when you choose to watch" data-ru="Реклама — только если сам захочешь">Ads only when you choose to watch</li>
-        <li data-en="English and Russian" data-ru="Русский и английский">English and Russian</li>
+        <li data-en="15 guns — pistol to railgun" data-ru="15 стволов — от пистолета до рейлгана"></li>
+        <li data-en="Endless · Hard · Bridges · Bosses · Defense" data-ru="Бесконечный · Hard · Мосты · Боссы · Оборона"></li>
+        <li data-en="“Two guns” mode, 60 stations" data-ru="Режим «На двоих», 60 станций"></li>
+        <li data-en="Turrets, upgrades, eras" data-ru="Турели, прокачка, эры"></li>
+        <li data-en="Ads only when you choose" data-ru="Реклама — только по желанию"></li>
+        <li data-en="English · Russian" data-ru="Русский · английский"></li>
       </ul>
       <div class="btns">
-        <a class="btn off" href="#" data-en="Google Play — soon" data-ru="Google Play — скоро">Google Play — soon</a>
-        <a class="btn" href="pumpshoot/privacy.html" data-en="Privacy policy" data-ru="Конфиденциальность">Privacy policy</a>
+        <a class="btn off" href="#"><svg><rect width="100%" height="100%"/></svg><span data-en="Google Play — soon" data-ru="Google Play — скоро"></span></a>
+        <a class="btn" href="pumpshoot/privacy.html"><svg><rect width="100%" height="100%"/></svg><span data-en="Privacy policy" data-ru="Конфиденциальность"></span></a>
       </div>
       <div class="shots">
-        <img src="pumpshoot/shot1.jpg" alt="Pump &amp; Shoot — a boss chasing the handcar" loading="lazy">
-        <img src="pumpshoot/shot2.jpg" alt="Pump &amp; Shoot — the horde" loading="lazy">
-        <img src="pumpshoot/shot3.jpg" alt="Pump &amp; Shoot — forest region" loading="lazy">
-        <img src="pumpshoot/shot4.jpg" alt="Pump &amp; Shoot — two gunners" loading="lazy">
+        <div><img src="pumpshoot/shot1.jpg" alt="Boss chasing the handcar" loading="lazy"></div>
+        <div><img src="pumpshoot/shot2.jpg" alt="The horde" loading="lazy"></div>
+        <div><img src="pumpshoot/shot3.jpg" alt="Forest region" loading="lazy"></div>
+        <div><img src="pumpshoot/shot4.jpg" alt="Two gunners" loading="lazy"></div>
       </div>
     </div>
-    <div class="phone rv">
-      <video src="pumpshoot/trailer.mp4" poster="pumpshoot/trailer.jpg" autoplay muted loop playsinline preload="metadata"></video>
-    </div>
+    <div class="phone"><video src="pumpshoot/trailer.mp4" poster="pumpshoot/trailer.jpg" autoplay muted loop playsinline preload="metadata"></video></div>
   </div>
 </section>
 
-<!-- ======================= COMING ======================= -->
-<section id="soon">
-  <div class="frame rv"><span class="tl"></span><span class="tr"></span><h2 data-en="On the rails" data-ru="На подходе">On the rails</h2></div>
-
-  <div class="grid">
-    <article class="card rv"><span class="num">01</span>
-      <svg viewBox="0 0 64 64"><path d="M14 56h36M20 56l4-30h16l4 30M26 26l-2-8h16l-2 8M24 18h16M32 10v8M27 13h10"/><circle cx="21" cy="40" r="4"/><circle cx="43" cy="40" r="4"/><path d="M25 40h14"/></svg>
-      <h4>Bullet Bastion</h4><div class="genre" data-en="3D tower defense · heroes" data-ru="3D башенная защита · герои">3D tower defense · heroes</div>
-      <p data-en="Towers held by heroes, not turrets. Every shot costs ammo hauled from the forge, so the supply line matters as much as the guns. Twelve heroes, bosses with shields and tricks." data-ru="Башни держат герои, а не пушки. Каждый выстрел — патрон, который надо довезти из кузни, так что линия снабжения важна не меньше стволов. Двенадцать героев, боссы со щитами и фокусами.">Towers held by heroes, not turrets. Every shot costs ammo hauled from the forge, so the supply line matters as much as the guns. Twelve heroes, bosses with shields and tricks.</p>
-      <div class="st" data-en="In development" data-ru="В разработке">In development</div></article>
-
-    <article class="card rv"><span class="num">02</span>
-      <svg viewBox="0 0 64 64"><path d="M8 44h48M10 50h44"/><rect x="14" y="22" width="22" height="18" rx="2"/><path d="M36 28h12l6 8v4H36M18 22v-6h8v6M40 30h6"/><circle cx="20" cy="44" r="3"/><circle cx="30" cy="44" r="3"/><circle cx="46" cy="44" r="3"/><path d="M22 12c2-3 6-3 8 0"/></svg>
-      <h4 data-en="Last Train" data-ru="Последний поезд">Last Train</h4><div class="genre" data-en="3D roguelite · story" data-ru="3D роглайт · сюжет">3D roguelite · story</div>
-      <p data-en="A fog that puts people to sleep forever is rolling in. You drive the last train: decide who boards at each station, piece together strangers' lives from their belongings, and keep the carriages from turning on each other." data-ru="Надвигается туман, от которого засыпают навсегда. Ты ведёшь последний поезд: решаешь, кого брать на станциях, восстанавливаешь истории людей по их вещам и не даёшь вагонам перегрызться.">A fog that puts people to sleep forever is rolling in. You drive the last train: decide who boards at each station, piece together strangers' lives from their belongings, and keep the carriages from turning on each other.</p>
-      <div class="st" data-en="In development" data-ru="В разработке">In development</div></article>
-
-    <article class="card rv"><span class="num">03</span>
-      <svg viewBox="0 0 64 64"><path d="M26 54l3-30h6l3 30M24 24h16M27 24v-6h10v6M32 18v-6M29 12h6"/><path d="M38 16l18-6M38 20l18 6" opacity=".7"/><path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/></svg>
-      <h4 data-en="Lighthouse" data-ru="Маяк">Lighthouse</h4><div class="genre" data-en="3D ambient · night sea" data-ru="3D эмбиент · ночное море">3D ambient · night sea</div>
-      <p data-en="You keep the light. Guide lost ships through the fog, and watch what else answers the beam — sharks, false lights, and something very large under the water." data-ru="Ты смотритель. Ведёшь заблудившиеся корабли сквозь туман лучом — и смотришь, кто ещё откликается на свет: акулы, ложные огни и что-то очень большое под водой.">You keep the light. Guide lost ships through the fog, and watch what else answers the beam — sharks, false lights, and something very large under the water.</p>
-      <div class="st" data-en="Prototype" data-ru="Прототип">Prototype</div></article>
-
-    <article class="card rv"><span class="num">04</span>
-      <svg viewBox="0 0 64 64"><path d="M6 46h52"/><path d="M20 46a12 12 0 0 1 24 0"/><path d="M32 22v-6M18 28l-4-4M46 28l4-4M12 38H6M58 38h-6"/><path d="M10 54h12M30 54h24"/><rect x="40" y="36" width="8" height="10"/><path d="M38 36l6-5 6 5"/></svg>
-      <h4>New Dawn</h4><div class="genre" data-en="Idle builder · post-apocalypse" data-ru="Idle-стройка · постапокалипсис">Idle builder · post-apocalypse</div>
-      <p data-en="After the Great Ash. Clear the dust, raise a shelter, open old bunkers as outposts, trade or fight with raiders — and slowly bring a dead land back to life." data-ru="После Великого Пепла. Расчищаешь пыль, поднимаешь Убежище, открываешь старые бункеры как форпосты, торгуешь или воюешь с рейдерами — и понемногу возвращаешь мёртвую землю к жизни.">After the Great Ash. Clear the dust, raise a shelter, open old bunkers as outposts, trade or fight with raiders — and slowly bring a dead land back to life.</p>
-      <div class="st" data-en="In development" data-ru="В разработке">In development</div></article>
-
-    <article class="card rv"><span class="num">05</span>
-      <svg viewBox="0 0 64 64"><path d="M4 50h20l18-14h18"/><path d="M30 26l12-2 6 6-2 6H30l-4-4z" transform="rotate(-12 38 30)"/><circle cx="31" cy="38" r="3"/><circle cx="45" cy="35" r="3"/><path d="M14 30l6 2M12 36l7 1M16 24l5 4" opacity=".6"/></svg>
-      <h4 data-en="Predel" data-ru="Предел">Predel</h4><div class="genre" data-en="Car jumps · crash physics" data-ru="Прыжки машин · физика краша">Car jumps · crash physics</div>
-      <p data-en="Ramps, cliffs and soft-body crashes. Snow that swallows your wheels, sand that drags you down, and a car that bends exactly where it hit. How far — and how hard — can you go?" data-ru="Трамплины, обрывы и мягкая физика аварий. Снег, в котором вязнут колёса, песок, который тянет вниз, и машина, которая мнётся ровно там, где ударилась. Как далеко — и как жёстко — получится?">Ramps, cliffs and soft-body crashes. Snow that swallows your wheels, sand that drags you down, and a car that bends exactly where it hit. How far — and how hard — can you go?</p>
-      <div class="st" data-en="Prototype" data-ru="Прототип">Prototype</div></article>
-
-    <article class="card rv"><span class="num">06</span>
-      <svg viewBox="0 0 64 64"><rect x="10" y="30" width="44" height="12" rx="2"/><path d="M16 30v-8h10v8M30 30v-12h10v12M44 30v-6h6v6"/><circle cx="18" cy="46" r="4"/><circle cx="46" cy="46" r="4"/><path d="M34 14l2-4 2 4M33 12h6" opacity=".7"/></svg>
-      <h4 data-en="Handcar Workshop" data-ru="Мастерская дрезины">Handcar Workshop</h4><div class="genre" data-en="Merge · auto-runs" data-ru="Мердж · авто-забеги">Merge · auto-runs</div>
-      <p data-en="The Pump &amp; Shoot handcar, as a board. Bolt guns and parts onto the deck, merge them into better ones mid-run, keep the ram from breaking — and see how deep into the horde it gets." data-ru="Дрезина из Pump &amp; Shoot как игровое поле. Крепишь на палубу стволы и детали, сливаешь их в лучшие прямо в забеге, следишь, чтобы таран не развалился, — и смотришь, как далеко в орду она проедет.">The Pump &amp; Shoot handcar, as a board. Bolt guns and parts onto the deck, merge them into better ones mid-run, keep the ram from breaking — and see how deep into the horde it gets.</p>
-      <div class="st" data-en="Prototype" data-ru="Прототип">Prototype</div></article>
-
-    <article class="card rv"><span class="num">07</span>
-      <svg viewBox="0 0 64 64"><path d="M6 52h52"/><path d="M12 52V34l8-6 8 6v18M36 52V26l10-8 10 8v26" opacity=".85"/><path d="M18 44h4v8h-4zM44 32h4v6h-4z"/><path d="M28 18c2-4 6-4 8 0M24 12c4-6 12-6 16 0" opacity=".5"/></svg>
-      <h4>Afterfall</h4><div class="genre" data-en="Survival strategy" data-ru="Стратегия выживания">Survival strategy</div>
-      <p data-en="A camp after the collapse. Scavenge the town house by house, research, raise walls — and get through a winter that kills more people than the dead outside the fence." data-ru="Лагерь после краха. Обыскиваешь город дом за домом, исследуешь, строишь стены — и переживаешь зиму, которая убивает больше людей, чем мертвецы за забором.">A camp after the collapse. Scavenge the town house by house, research, raise walls — and get through a winter that kills more people than the dead outside the fence.</p>
-      <div class="st paused" data-en="On pause" data-ru="На паузе">On pause</div></article>
-  </div>
+<!-- ===================== COMING ===================== -->
+<section id="soon" class="panel">
+  <div class="bgwaves" id="waves2"></div>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="On the rails" data-ru="На подходе">On the rails</h2></div>
+  <div class="grid" id="grid"></div>
 </section>
 
-<!-- ======================= ABOUT ======================= -->
+<!-- ===================== ABOUT ===================== -->
 <section id="about">
-  <div class="frame rv"><span class="tl"></span><span class="tr"></span><h2 data-en="Who we are?" data-ru="Кто мы?">Who we are?</h2></div>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Who we are?" data-ru="Кто мы?">Who we are?</h2></div>
   <div class="about">
-    <div class="rv"><p class="caps" data-en="Small" data-ru="Маленькие">Small</p><p data-en="One designer and a handful of tools. No publisher, no investors — every decision is made by someone who plays the game every day." data-ru="Один геймдизайнер и набор инструментов. Ни издателя, ни инвесторов: каждое решение принимает тот, кто сам каждый день играет в игру.">One designer and a handful of tools. No publisher, no investors — every decision is made by someone who plays the game every day.</p></div>
-    <div class="rv"><p class="caps" data-en="Honest" data-ru="Честные">Honest</p><p data-en="No pop-up ads, ever. You watch an ad only if you want the bonus, and the game should not be beatable in one evening — or unbeatable without paying." data-ru="Никакой всплывающей рекламы. Ролик смотришь только если хочешь бонус, а игра не должна проходиться за вечер — и не должна быть непроходимой без денег.">No pop-up ads, ever. You watch an ad only if you want the bonus, and the game should not be beatable in one evening — or unbeatable without paying.</p></div>
-    <div class="rv"><p class="caps" data-en="Stubborn" data-ru="Упрямые">Stubborn</p><p data-en="A boot standing two pixels off the plank gets fixed. Then fixed again. That is how a game stops feeling like an ad and starts feeling like a game." data-ru="Ботинок, стоящий на два пикселя мимо доски, исправляется. Потом ещё раз. Так игра перестаёт выглядеть как реклама и начинает ощущаться как игра.">A boot standing two pixels off the plank gets fixed. Then fixed again. That is how a game stops feeling like an ad and starts feeling like a game.</p></div>
+    <div>
+      <div class="row3 io"><div><h4 class="h_who" data-en="Creators" data-ru="Создатели"></h4>
+        <p class="t_who" data-en="Every game starts as &lt;span class=fill&gt;one stubborn idea&lt;/span&gt; and gets rebuilt until it is fun — not until it is done." data-ru="Каждая игра начинается с &lt;span class=fill&gt;одной упрямой идеи&lt;/span&gt; и переделывается, пока не станет интересной, а не пока не станет «готовой»."></p></div>
+        <div class="gears"><img class="g1" src="img/gear.png" alt=""><img class="g2" src="img/gear.png" alt=""><img class="g3" src="img/gear.png" alt=""></div></div>
+      <div class="row3 flip io"><div class="lines"><i></i><i></i><i></i></div><div><h4 class="h_who" data-en="Honest" data-ru="Честные"></h4>
+        <p class="t_who" data-en="No pop-up ads. You watch one &lt;span class=fill&gt;only if you want&lt;/span&gt; the bonus — and no game should be unbeatable without paying." data-ru="Никакой всплывающей рекламы. Ролик смотришь, &lt;span class=fill&gt;только если хочешь&lt;/span&gt; бонус, — и ни одна игра не должна быть непроходимой без денег."></p></div></div>
+      <div class="row3 io"><div><h4 class="h_who" data-en="Stubborn" data-ru="Упрямые"></h4>
+        <p class="t_who" data-en="A boot two pixels off the plank gets fixed. Then fixed again. That is how a game &lt;span class=fill&gt;stops looking like an ad&lt;/span&gt;." data-ru="Ботинок на два пикселя мимо доски исправляется. Потом ещё раз. Так игра &lt;span class=fill&gt;перестаёт выглядеть как реклама&lt;/span&gt;."></p></div>
+        <img class="jk" src="img/jackal.png" alt=""></div>
+    </div>
+    <div class="bigside" id="bigside"></div>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="frame rv"><span class="tl"></span><span class="tr"></span><h2 data-en="Contact" data-ru="Связь">Contact</h2></div>
-  <p class="dim rv" data-en="Testers, press, ideas, bugs — write:" data-ru="Тестерам, прессе, с идеями и багами — пишите:">Testers, press, ideas, bugs — write:</p>
-  <a class="mail rv" href="mailto:illibes.studio@gmail.com">illibes.studio@gmail.com</a>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Contact" data-ru="Связь">Contact</h2></div>
+  <p class="t_who io" style="display:inline-block" data-en="Testers, press, ideas, bugs — write:" data-ru="Тестерам, прессе, с идеями и багами — пишите:"></p><br>
+  <a class="mail" href="mailto:illibes.studio@gmail.com">illibes.studio@gmail.com</a>
 </section>
 
-<footer>
-  <span>© 2026 Illibes Studio</span>
-  <span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot — privacy policy" data-ru="Pump &amp; Shoot — политика конфиденциальности">Pump &amp; Shoot — privacy policy</a></span>
-</footer>
-
+<footer><span>© 2026 Illibes Studio</span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot — privacy policy" data-ru="Pump &amp; Shoot — политика конфиденциальности"></a></footer>
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="js/three.min.js"></script>
 <script src="js/vanta.waves.min.js"></script>
 <script>
-// language: saved choice, else the browser's
-(function () {
-  const btn = document.getElementById('lang');
-  let lang = localStorage.getItem('lang') || ((navigator.language || 'en').toLowerCase().startsWith('ru') || (navigator.language || '').toLowerCase().startsWith('uk') ? 'ru' : 'en');
-  function apply() {
-    document.documentElement.lang = lang;
-    document.querySelectorAll('[data-en]').forEach(el => { el.innerHTML = el.getAttribute('data-' + lang); });
-    btn.textContent = lang === 'en' ? 'RU' : 'EN';
-    try { localStorage.setItem('lang', lang); } catch (e) {}
-  }
-  btn.addEventListener('click', () => { lang = lang === 'en' ? 'ru' : 'en'; apply(); });
-  apply();
-})();
+const GAMES = [
+  { n: { en: "Bullet Bastion", ru: "Bullet Bastion" }, g: { en: "3D tower defense · heroes", ru: "3D башенная защита · герои" }, s: "dev",
+    d: { en: "Towers held by <span class=fill>heroes</span>, not turrets. Every shot is ammo hauled from the forge, so the supply line matters as much as the guns.",
+         ru: "Башни держат <span class=fill>герои</span>, а не пушки. Каждый выстрел — патрон, который надо довезти из кузни, так что снабжение важно не меньше стволов." },
+    ico: '<path d="M14 56h36M20 56l4-30h16l4 30M26 26l-2-8h16l-2 8M24 18h16M32 10v8M27 13h10"/><circle cx="21" cy="40" r="4"/><circle cx="43" cy="40" r="4"/><path d="M25 40h14"/>' },
+  { n: { en: "Last Train", ru: "Последний поезд" }, g: { en: "3D roguelite · story", ru: "3D роглайт · сюжет" }, s: "dev",
+    d: { en: "A fog that puts people to sleep forever. You drive <span class=fill>the last train</span>: choose who boards, read strangers' lives from their things, keep the carriages from turning on each other.",
+         ru: "Туман, от которого засыпают навсегда. Ты ведёшь <span class=fill>последний поезд</span>: решаешь, кого брать, читаешь чужие жизни по вещам и не даёшь вагонам перегрызться." },
+    ico: '<path d="M8 44h48M10 50h44"/><rect x="14" y="22" width="22" height="18" rx="2"/><path d="M36 28h12l6 8v4H36M18 22v-6h8v6M40 30h6"/><circle cx="20" cy="44" r="3"/><circle cx="30" cy="44" r="3"/><circle cx="46" cy="44" r="3"/><path d="M22 12c2-3 6-3 8 0"/>' },
+  { n: { en: "Lighthouse", ru: "Маяк" }, g: { en: "3D ambient · night sea", ru: "3D эмбиент · ночное море" }, s: "proto",
+    d: { en: "You keep the light. Guide lost ships through the fog — and watch what else <span class=fill>answers the beam</span>: sharks, false lights, something huge below.",
+         ru: "Ты смотритель. Ведёшь корабли сквозь туман — и смотришь, кто ещё <span class=fill>откликается на свет</span>: акулы, ложные огни, что-то огромное под водой." },
+    ico: '<path d="M26 54l3-30h6l3 30M24 24h16M27 24v-6h10v6M32 18v-6M29 12h6"/><path d="M38 16l18-6M38 20l18 6"/><path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/>' },
+  { n: { en: "New Dawn", ru: "New Dawn" }, g: { en: "Idle builder · post-apocalypse", ru: "Idle-стройка · постапокалипсис" }, s: "dev",
+    d: { en: "After the Great Ash. Clear the dust, raise a shelter, open bunkers as outposts, trade or fight with raiders — and <span class=fill>bring a dead land back</span>.",
+         ru: "После Великого Пепла. Расчищаешь пыль, поднимаешь Убежище, открываешь бункеры, торгуешь или воюешь с рейдерами — и <span class=fill>возвращаешь мёртвую землю</span> к жизни." },
+    ico: '<path d="M6 46h52"/><path d="M20 46a12 12 0 0 1 24 0"/><path d="M32 22v-6M18 28l-4-4M46 28l4-4M12 38H6M58 38h-6"/><path d="M10 54h12M30 54h24"/><rect x="40" y="36" width="8" height="10"/><path d="M38 36l6-5 6 5"/>' },
+  { n: { en: "Predel", ru: "Предел" }, g: { en: "Car jumps · crash physics", ru: "Прыжки машин · физика краша" }, s: "proto",
+    d: { en: "Ramps, cliffs and soft-body crashes: snow that swallows the wheels, sand that drags you down, and a car that <span class=fill>bends exactly where it hit</span>.",
+         ru: "Трамплины, обрывы и мягкая физика аварий: снег, в котором вязнут колёса, песок, что тянет вниз, и машина, которая <span class=fill>мнётся ровно там, где ударилась</span>." },
+    ico: '<path d="M4 50h20l18-14h18"/><path d="M28 31l12-5 7 4-1 7-16 4-4-4z"/><circle cx="31" cy="40" r="3"/><circle cx="45" cy="36" r="3"/><path d="M14 30l6 2M12 36l7 1M16 24l5 4"/>' },
+  { n: { en: "Handcar Workshop", ru: "Мастерская дрезины" }, g: { en: "Merge · auto-runs", ru: "Мердж · авто-забеги" }, s: "proto",
+    d: { en: "The Pump &amp; Shoot handcar as a board: bolt guns onto the deck, <span class=fill>merge them mid-run</span>, keep the ram from breaking — how deep into the horde will it go?",
+         ru: "Дрезина из Pump &amp; Shoot как игровое поле: крепишь стволы на палубу, <span class=fill>сливаешь их прямо в забеге</span>, бережёшь таран — как далеко в орду она проедет?" },
+    ico: '<rect x="10" y="30" width="44" height="12" rx="2"/><path d="M16 30v-8h10v8M30 30v-12h10v12M44 30v-6h6v6"/><circle cx="18" cy="46" r="4"/><circle cx="46" cy="46" r="4"/><path d="M34 14l2-4 2 4M33 12h6"/>' },
+  { n: { en: "Afterfall", ru: "Afterfall" }, g: { en: "Survival strategy", ru: "Стратегия выживания" }, s: "pause",
+    d: { en: "A camp after the collapse. Search the town house by house, raise walls — and survive <span class=fill>a winter that kills more</span> than the dead outside the fence.",
+         ru: "Лагерь после краха. Обыскиваешь город дом за домом, строишь стены — и переживаешь <span class=fill>зиму, которая убивает больше</span>, чем мертвецы за забором." },
+    ico: '<path d="M6 52h52"/><path d="M12 52V34l8-6 8 6v18M36 52V26l10-8 10 8v26"/><path d="M18 44h4v8h-4zM44 32h4v6h-4z"/><path d="M28 18c2-4 6-4 8 0M24 12c4-6 12-6 16 0"/>' },
+];
+const ST = { dev: { en: "In development", ru: "В разработке" }, proto: { en: "Prototype", ru: "Прототип" }, pause: { en: "On pause", ru: "На паузе" } };
+const SMOKE = { en: [["YOU ARE", "IN THE", "PLACE"], ["WHERE", "GAMES", "BEGIN"]], ru: [["ТЫ ПРИШЁЛ", "ТУДА,", "КУДА НАДО"], ["ЗДЕСЬ", "РОЖДАЮТСЯ", "ИГРЫ"]] };
+const CLAIM = { en: "small games · honest progress", ru: "маленькие игры · честная прокачка" };
+const SIDE = { en: "Play<br><b>the next</b><br>one", ru: "Играй<br><b>в следующую</b>" };
 
-// the moving dark polygon sea behind the title
+let lang;
+const spanize = (txt, base, step) => [...txt].map((c, i) => `<span style="animation-delay:${(base + i * step).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
+
+function buildGrid() {
+  document.getElementById("grid").innerHTML = GAMES.map((g, i) => `
+    <article class="card io"><span class="num">0${i + 1}</span>
+      <svg class="ico" viewBox="0 0 64 64">${g.ico}</svg>
+      <h4 class="h_who">${g.n[lang]}</h4><div class="genre">${g.g[lang]}</div>
+      <p class="t_who">${g.d[lang]}</p>
+      <div class="st ${g.s === "pause" ? "paused" : ""}">${ST[g.s][lang]}</div></article>`).join("");
+}
+
+function smoke() {
+  const [a, b] = SMOKE[lang];
+  const p1 = document.querySelector("#smoke .p1"), p2 = document.querySelector("#smoke .p2");
+  let k = 0;
+  p1.innerHTML = a.map(l => [...l].map(c => `<span style="animation-delay:${(2.6 + (k++) * .09).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("")).join("<br>");
+  k = 0;
+  p2.innerHTML = b.map(l => [...l].map(c => `<span style="animation-delay:${(6.4 + (k++) * .07).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("")).join("<br>");
+}
+
+function render() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-en]").forEach(el => {
+    const v = el.getAttribute("data-" + lang);
+    if (el.matches(".frame h2")) el.innerHTML = spanize(v, .4, .06);
+    else el.innerHTML = v;
+  });
+  document.querySelectorAll(".glowtxt[data-sp]").forEach(el => el.innerHTML = spanize(el.dataset.sp, +el.dataset.delay, .05));
+  document.getElementById("claim").innerHTML = spanize(CLAIM[lang], 2.6, .03);
+  document.getElementById("bigside").innerHTML = SIDE[lang];
+  buildGrid(); smoke(); observe();
+  document.getElementById("lang").textContent = lang === "en" ? "RU" : "EN";
+  try { localStorage.setItem("lang", lang); } catch (e) {}
+}
+
+// play the section animations when they scroll into view (again after a language switch)
+let io;
+function observe() {
+  if (io) io.disconnect();
+  io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: .18 });
+  document.querySelectorAll(".io").forEach(el => { el.classList.remove("on"); void el.offsetWidth; io.observe(el); });
+}
+
+try { lang = localStorage.getItem("lang"); } catch (e) {}
+if (!lang) { const nl = (navigator.language || "en").toLowerCase(); lang = nl.startsWith("ru") || nl.startsWith("uk") ? "ru" : "en"; }
+document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "ru" : "en"; render(); });
+render();
+
+// waves, like the old site
 try {
-  if (window.VANTA && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    VANTA.WAVES({ el: '#waves', mouseControls: true, touchControls: true, gyroControls: false,
-      minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1,
-      color: 0x0, shininess: 22, waveHeight: 23, waveSpeed: 0.65, zoom: 0.65 });
+  if (window.VANTA && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const opt = { mouseControls: true, touchControls: true, gyroControls: false, minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1, color: 0x0, waveHeight: 23, waveSpeed: .65, zoom: .65 };
+    VANTA.WAVES(Object.assign({ el: "#waves" }, opt));
+    if (innerWidth > 900) VANTA.WAVES(Object.assign({ el: "#waves2" }, opt, { waveSpeed: .4 }));
   }
 } catch (e) {}
 
-// fade-in on scroll
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .15 });
-document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-// screenshots open full size
-const lb = document.getElementById('lb');
-document.querySelectorAll('.shots img').forEach(img => img.addEventListener('click', () => { lb.querySelector('img').src = img.src; lb.classList.add('on'); }));
-lb.addEventListener('click', () => lb.classList.remove('on'));
+addEventListener("scroll", () => document.getElementById("nav").classList.toggle("solid", scrollY > 60), { passive: true });
+const lb = document.getElementById("lb");
+document.querySelectorAll(".shots div").forEach(d => d.addEventListener("click", () => { lb.querySelector("img").src = d.querySelector("img").src; lb.classList.add("on"); }));
+lb.addEventListener("click", () => lb.classList.remove("on"));
 </script>
 </body>
 </html>
