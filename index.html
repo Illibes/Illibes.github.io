@@ -46,6 +46,9 @@ img { pointer-events: none; }
 .links a:hover::after { width: 100%; opacity: 1; }
 .lang { margin-left: 10px; font-family: "Cutive Mono", monospace; font-size: 15px; letter-spacing: .3em; border: 1px solid var(--faint); background: none; color: #fff; padding: 6px 6px 6px 10px; cursor: pointer; transition: border-color .3s, box-shadow .3s; }
 .lang:hover { border-color: #fff; box-shadow: 0 0 12px #ffffff44; }
+.langs { display: flex; gap: 6px; margin-left: 10px; }
+.langs .lang { margin: 0; color: #888; }
+.langs .lang.cur { color: #fff; border-color: #fff; }
 
 /* ================= HERO ================= */
 .hero { position: relative; height: 100vh; min-height: 600px; overflow: hidden; }
@@ -148,7 +151,7 @@ section > *:not(.bgwaves) { position: relative; z-index: 1; }
 .card:hover .num { color: #ffffff1f; }
 
 /* ================= ABOUT ================= */
-.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5vw; align-items: center; }
+.about { max-width: 780px; }
 .row3 { display: grid; grid-template-columns: 1fr 110px; gap: 24px; align-items: center; margin-bottom: 40px; }
 .row3.flip { grid-template-columns: 110px 1fr; }
 .gears { position: relative; width: 110px; height: 110px; }
@@ -182,7 +185,7 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   .hero-in, .feat, .about { grid-template-columns: 1fr; }
   .hero-in { padding-top: 90px; align-content: center; gap: 10px; }
   .emblem img { width: 220px; } .emblem .claim { font-size: 11px; margin-top: 14px; }
-  .links a:not(.keep) { display: none; }
+  .links > a { display: none; }
   .phone { position: static; max-width: 320px; margin: 0 auto; }
   .facts { grid-template-columns: 1fr; }
   section { padding: 80px 6vw 70px; }
@@ -198,11 +201,11 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
     <div><h1 class="mast__title glowtxt" data-sp="ILLIBES" data-delay="1.05">ILLIBES</h1><hr class="sep"><p class="mast__text glowtxt" data-sp="STUDIO" data-delay="1.6">STUDIO</p></div>
   </a>
   <div class="links">
-    <a href="#games" data-en="Games" data-ru="Игры">Games</a>
-    <a href="#soon" data-en="Soon" data-ru="Скоро">Soon</a>
-    <a href="#about" data-en="About" data-ru="О нас">About</a>
-    <a href="#contact" data-en="Contact" data-ru="Связь">Contact</a>
-    <button class="lang keep" id="lang">RU</button>
+    <a href="#games" data-en="Games" data-ru="Игры" data-uk="Ігри"></a>
+    <a href="#soon" data-en="Soon" data-ru="Скоро" data-uk="Незабаром"></a>
+    <a href="#about" data-en="About" data-ru="О нас" data-uk="Про нас"></a>
+    <a href="#contact" data-en="Contact" data-ru="Связь" data-uk="Зв'язок"></a>
+    <div class="langs"><button class="lang" data-l="en">EN</button><button class="lang" data-l="uk">UA</button><button class="lang" data-l="ru">RU</button></div>
   </div>
 </nav>
 
@@ -217,28 +220,27 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   <a class="scroll" href="#games" aria-label="scroll"></a>
 </header>
 
-<!-- ===================== PUMP & SHOOT ===================== -->
 <section id="games" class="io">
-  <div class="frame"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Our game" data-ru="Наша игра">Our game</h2></div>
+  <div class="frame"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Our games" data-ru="Наши игры" data-uk="Наші ігри"></h2></div>
   <div class="feat">
     <div>
       <div class="ps-head">
         <img src="pumpshoot/icon.png" alt="Pump &amp; Shoot">
         <div><h3 class="h_who" style="font-size:2.3em">Pump &amp; Shoot</h3>
-          <div class="tags"><span class="tag solid">Android</span><span class="tag" data-en="Closed test · Google Play soon" data-ru="Закрытый тест · скоро в Google Play">Closed test</span></div></div>
+          <div class="tags"><span class="tag solid">Android</span><span class="tag" data-en="Coming soon to Google Play" data-ru="Скоро в Google Play" data-uk="Незабаром у Google Play"></span></div></div>
       </div>
-      <p class="t_who" data-en="Two survivors on a handcar and an endless horde. One pumps the lever, the other shoots: drag to aim, ram whoever gets too close, burn the turbo uphill. Ahead are &lt;span class=fill&gt;150 stations&lt;/span&gt;, steep descents with the dead falling from above, and &lt;span class=fill&gt;bosses that throw rocks&lt;/span&gt; and even other zombies. Your upgraded gun can go to &lt;span class=fill&gt;a second gunner&lt;/span&gt;." data-ru="Двое выживших на дрезине и орда без конца. Один качает рычаг, второй стреляет: ведёшь прицел пальцем, бьёшь прикладом тех, кто подошёл вплотную, жжёшь турбо на подъёмах. Впереди &lt;span class=fill&gt;150 станций&lt;/span&gt;, крутые спуски, где мертвецы падают сверху, и &lt;span class=fill&gt;боссы, которые швыряют камни&lt;/span&gt; и даже других зомби. Прокачанный ствол можно отдать &lt;span class=fill&gt;второму стрелку&lt;/span&gt;."></p>
+      <p class="t_who" data-en="A zombie shooter on a handcar. The genre is familiar and there are plenty of games like it, but this one has its own character. You pump the handcar yourself, on steep descents &lt;span class=fill&gt;the dead fall from above&lt;/span&gt;, bosses throw rocks you can shoot down mid-air, and in time &lt;span class=fill&gt;a second gunner&lt;/span&gt; joins you with a weapon of their own. Nothing extra, just the road and &lt;span class=fill&gt;150 stations&lt;/span&gt; ahead." data-ru="Зомби-шутер на дрезине. Жанр знакомый, и похожих игр немало, но у этой свой характер. Дрезину разгоняешь сам, на крутых спусках &lt;span class=fill&gt;мертвецы падают сверху&lt;/span&gt;, боссы бросаются камнями, которые можно сбить на лету, а со временем на борту появляется &lt;span class=fill&gt;второй стрелок&lt;/span&gt; со своим оружием. Ничего лишнего, просто дорога и &lt;span class=fill&gt;150 станций&lt;/span&gt; впереди." data-uk="Зомбі-шутер на дрезині. Жанр знайомий, і схожих ігор чимало, але ця має свій характер. Дрезину розганяєш сам, на крутих спусках &lt;span class=fill&gt;мерці падають згори&lt;/span&gt;, боси кидаються камінням, яке можна збити в польоті, а з часом на борту з'являється &lt;span class=fill&gt;другий стрілець&lt;/span&gt; зі своєю зброєю. Нічого зайвого, лише дорога і &lt;span class=fill&gt;150 станцій&lt;/span&gt; попереду."></p>
       <ul class="facts">
-        <li data-en="15 guns: pistol to railgun" data-ru="15 стволов: от пистолета до рейлгана"></li>
-        <li data-en="Endless · Hard · Bridges · Bosses · Defense" data-ru="Бесконечный · Hard · Мосты · Боссы · Оборона"></li>
-        <li data-en="“Two guns” mode, 60 stations" data-ru="Режим «На двоих», 60 станций"></li>
-        <li data-en="Turrets, upgrades, eras" data-ru="Турели, прокачка, эры"></li>
-        <li data-en="Ads only when you choose" data-ru="Реклама только по желанию"></li>
-        <li data-en="English · Russian" data-ru="Русский · английский"></li>
+        <li data-en="15 guns, from pistol to railgun" data-ru="15 стволов, от пистолета до рейлгана" data-uk="15 стволів, від пістолета до рейлгана"></li>
+        <li data-en="Many game modes" data-ru="Множество режимов" data-uk="Безліч режимів"></li>
+        <li data-en="A separate campaign with a second gunner, 60 stations" data-ru="Отдельная кампания со вторым стрелком, 60 станций" data-uk="Окрема кампанія з другим стрільцем, 60 станцій"></li>
+        <li data-en="Turrets, handcar and weapon upgrades" data-ru="Турели, улучшения дрезины и оружия" data-uk="Турелі, покращення дрезини та зброї"></li>
+        <li data-en="Ads only if you want them" data-ru="Реклама только по желанию" data-uk="Реклама лише за бажанням"></li>
+        <li data-en="English · Russian" data-ru="Русский · английский" data-uk="Англійська · російська"></li>
       </ul>
       <div class="btns">
-        <a class="btn off" href="#"><svg><rect width="100%" height="100%"/></svg><span data-en="Google Play · soon" data-ru="Google Play · скоро"></span></a>
-        <a class="btn" href="pumpshoot/privacy.html"><svg><rect width="100%" height="100%"/></svg><span data-en="Privacy policy" data-ru="Конфиденциальность"></span></a>
+        <a class="btn off" href="#"><svg><rect width="100%" height="100%"/></svg><span data-en="Google Play · soon" data-ru="Google Play · скоро" data-uk="Google Play · незабаром"></span></a>
+        <a class="btn" href="pumpshoot/privacy.html"><svg><rect width="100%" height="100%"/></svg><span data-en="Privacy policy" data-ru="Конфиденциальность" data-uk="Конфіденційність"></span></a>
       </div>
       <div class="shots">
         <div><img src="pumpshoot/shot1.jpg" alt="Boss chasing the handcar" loading="lazy"></div>
@@ -251,76 +253,77 @@ footer a { text-decoration: none; } footer a:hover { color: #fff; }
   </div>
 </section>
 
-<!-- ===================== COMING ===================== -->
 <section id="soon" class="panel">
   <div class="bgwaves" id="waves2"></div>
-  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="On the rails" data-ru="На подходе">On the rails</h2></div>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="On the rails" data-ru="На подходе" data-uk="На підході"></h2></div>
   <div class="grid" id="grid"></div>
 </section>
 
-<!-- ===================== ABOUT ===================== -->
 <section id="about">
-  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Who we are?" data-ru="Кто мы?">Who we are?</h2></div>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Who we are" data-ru="Кто мы" data-uk="Хто ми"></h2></div>
   <div class="about">
-    <div>
-      <div class="row3 io"><div><h4 class="h_who" data-en="Creators" data-ru="Создатели"></h4>
-        <p class="t_who" data-en="Every game starts with &lt;span class=fill&gt;a single idea&lt;/span&gt; and gets reworked until it is genuinely fun to play." data-ru="Каждая игра начинается с &lt;span class=fill&gt;одной идеи&lt;/span&gt; и переделывается, пока в неё не станет по-настоящему интересно играть."></p></div>
-        <div class="gears"><img class="g1" src="img/gear.png" alt=""><img class="g2" src="img/gear.png" alt=""><img class="g3" src="img/gear.png" alt=""></div></div>
-      <div class="row3 flip io"><div class="lines"><i></i><i></i><i></i></div><div><h4 class="h_who" data-en="Honest" data-ru="Честные"></h4>
-        <p class="t_who" data-en="No forced ads: you watch one &lt;span class=fill&gt;only if you want&lt;/span&gt; the bonus. And no games you can't finish without paying." data-ru="Никакой навязчивой рекламы: ролик смотришь, &lt;span class=fill&gt;только если сам хочешь&lt;/span&gt; бонус. И никаких игр, которые нельзя пройти без вложений."></p></div></div>
-      <div class="row3 io"><div><h4 class="h_who" data-en="Stubborn" data-ru="Упрямые"></h4>
-        <p class="t_who" data-en="We polish the details few people will notice. They are what makes a game &lt;span class=fill&gt;feel made with care&lt;/span&gt;." data-ru="Мы доводим детали, которые мало кто заметит. Именно из них складывается ощущение, что игра &lt;span class=fill&gt;сделана с душой&lt;/span&gt;."></p></div>
-        <img class="jk" src="img/jackal.png" alt=""></div>
-    </div>
-    <div class="bigside" id="bigside"></div>
+    <div class="row3 io"><div><h4 class="h_who" data-en="Architects" data-ru="Архитекторы" data-uk="Архітектори"></h4>
+      <p class="t_who" data-en="Every game starts with &lt;span class=fill&gt;a single idea&lt;/span&gt; and gets reworked until it is genuinely fun to play." data-ru="Каждая игра начинается с &lt;span class=fill&gt;одной идеи&lt;/span&gt; и переделывается, пока в неё не станет по-настоящему интересно играть." data-uk="Кожна гра починається з &lt;span class=fill&gt;однієї ідеї&lt;/span&gt; і переробляється, доки в неї не стане по-справжньому цікаво грати."></p></div>
+      <div class="gears"><img class="g1" src="img/gear.png" alt=""><img class="g2" src="img/gear.png" alt=""><img class="g3" src="img/gear.png" alt=""></div></div>
+    <div class="row3 flip io"><div class="lines"><i></i><i></i><i></i></div><div><h4 class="h_who" data-en="Honest" data-ru="Честные" data-uk="Чесні"></h4>
+      <p class="t_who" data-en="No intrusive ads. If you want a little more, &lt;span class=fill&gt;the option is there&lt;/span&gt;, but the choice is always yours." data-ru="Никакой навязчивой рекламы. Если захочется получить больше, &lt;span class=fill&gt;такая возможность есть&lt;/span&gt;, но решать всегда вам." data-uk="Жодної нав'язливої реклами. Якщо захочеться отримати більше, &lt;span class=fill&gt;така можливість є&lt;/span&gt;, але вирішувати завжди вам."></p></div></div>
+    <div class="row3 io"><div><h4 class="h_who" data-en="Stubborn" data-ru="Упрямые" data-uk="Вперті"></h4>
+      <p class="t_who" data-en="We polish the details few people will notice. They are what makes a game &lt;span class=fill&gt;feel made with care&lt;/span&gt;." data-ru="Мы доводим детали, которые мало кто заметит. Из них и складывается ощущение, что игра &lt;span class=fill&gt;сделана с душой&lt;/span&gt;." data-uk="Ми доводимо деталі, які мало хто помітить. Саме з них складається відчуття, що гру &lt;span class=fill&gt;зроблено з душею&lt;/span&gt;."></p></div>
+      <img class="jk" src="img/jackal.png" alt=""></div>
   </div>
 </section>
 
 <section id="contact" class="contact">
-  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Contact" data-ru="Связь">Contact</h2></div>
-  <p class="t_who io" style="display:inline-block" data-en="Testers, press, ideas or bugs, write to us:" data-ru="Тестерам, прессе, с идеями и багами пишите:"></p><br>
+  <div class="frame io"><svg><rect width="100%" height="100%"/></svg><h2 data-en="Contact" data-ru="Связь" data-uk="Зв'язок"></h2></div>
   <a class="mail" href="mailto:illibes.studio@gmail.com">illibes.studio@gmail.com</a>
 </section>
 
-<footer><span>© 2026 Illibes Studio</span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot · privacy policy" data-ru="Pump &amp; Shoot · политика конфиденциальности"></a></footer>
+<footer><span>© 2026 Illibes Studio</span><a href="pumpshoot/privacy.html" data-en="Pump &amp; Shoot · privacy policy" data-ru="Pump &amp; Shoot · политика конфиденциальности" data-uk="Pump &amp; Shoot · політика конфіденційності"></a></footer>
 <div class="lb" id="lb"><img alt=""></div>
 
 <script src="js/three.min.js"></script>
 <script src="js/vanta.waves.min.js"></script>
 <script>
+const U = { en: "Untitled", ru: "Без названия", uk: "Без назви" };
 const GAMES = [
-  { n: { en: "Bullet Bastion", ru: "Bullet Bastion" }, g: { en: "3D tower defense · heroes", ru: "3D башенная защита · герои" }, s: "dev",
+  { n: "Bullet Bastion", g: { en: "3D tower defense · heroes", ru: "3D башенная защита · герои", uk: "3D баштовий захист · герої" }, s: "dev",
     d: { en: "Tower defense where the towers are <span class=fill>heroes</span>. Each has a weapon and skills of their own, and ammo has to be hauled from the forge. Cut the supply line and the defense goes quiet.",
-         ru: "Башенная защита, где вместо пушек стоят <span class=fill>герои</span>. У каждого своё оружие и навыки, а патроны приходится подвозить из кузницы. Перережут снабжение, и оборона замолчит." },
+         ru: "Башенная защита, где вместо пушек стоят <span class=fill>герои</span>. У каждого своё оружие и навыки, а патроны приходится подвозить из кузницы. Перережут снабжение, и оборона замолчит.",
+         uk: "Баштовий захист, де замість гармат стоять <span class=fill>герої</span>. У кожного своя зброя й навички, а набої доводиться підвозити з кузні. Переріжуть постачання, і оборона замовкне." },
     ico: '<path d="M14 56h36M20 56l4-30h16l4 30M26 26l-2-8h16l-2 8M24 18h16M32 10v8M27 13h10"/><circle cx="21" cy="40" r="4"/><circle cx="43" cy="40" r="4"/><path d="M25 40h14"/>' },
-  { n: { en: "Last Train", ru: "Последний поезд" }, g: { en: "3D roguelite · story", ru: "3D роглайт · сюжет" }, s: "dev",
+  { n: "Last Train", g: { en: "3D roguelite · story", ru: "3D роглайт · сюжет", uk: "3D роглайт · сюжет" }, s: "dev",
     d: { en: "A fog that puts people to sleep forever has covered the city. You drive <span class=fill>the last train</span> and decide who comes aboard. Belongings tell the passengers' stories, while the carriages slowly fill with conflicts of their own.",
-         ru: "Город накрыл туман, от которого люди засыпают навсегда. Ты ведёшь <span class=fill>последний поезд</span> и решаешь, кого взять на борт. По вещам пассажиров узнаёшь их истории, а в вагонах тем временем зреют свои конфликты." },
+         ru: "Город накрыл туман, от которого люди засыпают навсегда. Ты ведёшь <span class=fill>последний поезд</span> и решаешь, кого взять на борт. По вещам пассажиров узнаёшь их истории, а в вагонах тем временем зреют свои конфликты.",
+         uk: "Місто накрив туман, від якого люди засинають назавжди. Ти ведеш <span class=fill>останній потяг</span> і вирішуєш, кого взяти на борт. З речей пасажирів дізнаєшся їхні історії, а у вагонах тим часом визрівають свої конфлікти." },
     ico: '<path d="M8 44h48M10 50h44"/><rect x="14" y="22" width="22" height="18" rx="2"/><path d="M36 28h12l6 8v4H36M18 22v-6h8v6M40 30h6"/><circle cx="20" cy="44" r="3"/><circle cx="30" cy="44" r="3"/><circle cx="46" cy="44" r="3"/><path d="M22 12c2-3 6-3 8 0"/>' },
-  { n: { en: "Lighthouse", ru: "Маяк" }, g: { en: "3D ambient · night sea", ru: "3D эмбиент · ночное море" }, s: "proto",
+  { n: "Lighthouse", g: { en: "3D ambient · night sea", ru: "3D эмбиент · ночное море", uk: "3D ембієнт · нічне море" }, s: "proto",
     d: { en: "You are the lighthouse keeper. At night you guide ships through the fog and watch the sea, because ships are not the only thing drawn to the light. A calm game with <span class=fill>an uneasy depth</span>.",
-         ru: "Ты смотритель маяка. Ночью ведёшь корабли через туман и следишь за морем: на свет приходят не только суда. Спокойная игра с <span class=fill>тревожной глубиной</span>." },
+         ru: "Ты смотритель маяка. Ночью ведёшь корабли через туман и следишь за морем: на свет приходят не только суда. Спокойная игра с <span class=fill>тревожной глубиной</span>.",
+         uk: "Ти доглядач маяка. Вночі ведеш кораблі крізь туман і стежиш за морем: на світло приходять не лише судна. Спокійна гра з <span class=fill>тривожною глибиною</span>." },
     ico: '<path d="M26 54l3-30h6l3 30M24 24h16M27 24v-6h10v6M32 18v-6M29 12h6"/><path d="M38 16l18-6M38 20l18 6"/><path d="M8 56c6-3 10-3 16 0s10 3 16 0 10-3 16 0"/>' },
-  { n: { en: "New Dawn", ru: "New Dawn" }, g: { en: "Idle builder · post-apocalypse", ru: "Idle-стройка · постапокалипсис" }, s: "dev",
-    d: { en: "The world after the Great Ash. Clear the wasteland, build a shelter, turn old bunkers into outposts, trade or fight with raiders. One goal: <span class=fill>bring the land back to life</span>.",
-         ru: "Мир после Великого Пепла. Расчищаешь пустошь, строишь Убежище, превращаешь старые бункеры в форпосты, торгуешь или воюешь с рейдерами. Цель одна: <span class=fill>вернуть земле жизнь</span>." },
+  { n: "New Dawn", g: { en: "Idle builder · post-apocalypse", ru: "Idle-стройка · постапокалипсис", uk: "Idle-будівництво · постапокаліпсис" }, s: "dev",
+    d: { en: "The world after the supervolcanoes woke. Clear the wasteland, build a shelter, turn old bunkers into outposts, trade or fight with raiders. One goal: <span class=fill>bring the land back to life</span>.",
+         ru: "Мир после того, как проснулись супервулканы. Расчищаешь пустошь, строишь Убежище, превращаешь старые бункеры в форпосты, торгуешь или воюешь с рейдерами. Цель одна: <span class=fill>вернуть земле жизнь</span>.",
+         uk: "Світ після того, як прокинулися супервулкани. Розчищаєш пустку, будуєш Притулок, перетворюєш старі бункери на форпости, торгуєш або воюєш із рейдерами. Мета одна: <span class=fill>повернути землі життя</span>." },
     ico: '<path d="M6 46h52"/><path d="M20 46a12 12 0 0 1 24 0"/><path d="M32 22v-6M18 28l-4-4M46 28l4-4M12 38H6M58 38h-6"/><path d="M10 54h12M30 54h24"/><rect x="40" y="36" width="8" height="10"/><path d="M38 36l6-5 6 5"/>' },
-  { n: { en: "Predel", ru: "Предел" }, g: { en: "Car jumps · crash physics", ru: "Прыжки машин · физика краша" }, s: "proto",
-    d: { en: "Car jumps off ramps and cliffs. Snow, sand and mud each handle differently, and the body <span class=fill>dents where it hits</span>. The longer the jump, the bigger the landing.",
-         ru: "Прыжки на машинах с трамплинов и обрывов. Снег, песок и грязь ведут себя по-разному, а кузов <span class=fill>мнётся там, где ударился</span>. Чем дальше прыжок, тем эффектнее приземление." },
-    ico: '<path d="M4 50h20l18-14h18"/><path d="M28 31l12-5 7 4-1 7-16 4-4-4z"/><circle cx="31" cy="40" r="3"/><circle cx="45" cy="36" r="3"/><path d="M14 30l6 2M12 36l7 1M16 24l5 4"/>' },
-  { n: { en: "Handcar Workshop", ru: "Мастерская дрезины" }, g: { en: "Merge · auto-runs", ru: "Мердж · авто-забеги" }, s: "proto",
-    d: { en: "The Pump &amp; Shoot handcar as a merge game. Place guns on the deck, <span class=fill>combine matching ones</span> into stronger weapons and send the handcar into the horde. How far it gets depends on your build.",
-         ru: "Дрезина из Pump &amp; Shoot в формате мерджа. Ставишь оружие на палубу, <span class=fill>объединяешь одинаковые стволы</span> в более сильные и отправляешь дрезину в орду. Как далеко она доедет, зависит от сборки." },
-    ico: '<rect x="10" y="30" width="44" height="12" rx="2"/><path d="M16 30v-8h10v8M30 30v-12h10v12M44 30v-6h6v6"/><circle cx="18" cy="46" r="4"/><circle cx="46" cy="46" r="4"/><path d="M34 14l2-4 2 4M33 12h6"/>' },
-  { n: { en: "Afterfall", ru: "Afterfall" }, g: { en: "Survival strategy", ru: "Стратегия выживания" }, s: "pause",
-    d: { en: "A survival strategy after the collapse. Scavenge the town, build a camp and walls, and get ready for <span class=fill>a winter deadlier than the dead</span>. Currently on pause.",
-         ru: "Стратегия выживания после краха. Обыскиваешь город, строишь лагерь и укрепления, готовишься к <span class=fill>зиме, которая опаснее мертвецов</span>. Проект на паузе." },
+  { n: "Afterfall", g: { en: "Survival strategy", ru: "Стратегия выживания", uk: "Стратегія виживання" }, s: "pause",
+    d: { en: "A survival strategy after the collapse. Scavenge the town, build a camp and walls, and get ready for <span class=fill>a winter deadlier than the dead</span>.",
+         ru: "Стратегия выживания после краха. Обыскиваешь город, строишь лагерь и укрепления, готовишься к <span class=fill>зиме, которая опаснее мертвецов</span>.",
+         uk: "Стратегія виживання після краху. Обшукуєш місто, будуєш табір і укріплення, готуєшся до <span class=fill>зими, що небезпечніша за мерців</span>." },
     ico: '<path d="M6 52h52"/><path d="M12 52V34l8-6 8 6v18M36 52V26l10-8 10 8v26"/><path d="M18 44h4v8h-4zM44 32h4v6h-4z"/><path d="M28 18c2-4 6-4 8 0M24 12c4-6 12-6 16 0"/>' },
+  { n: null, g: { en: "Cars · physics", ru: "Машины · физика", uk: "Машини · фізика" }, s: "proto",
+    d: { en: "Jumps, ramps and cars that <span class=fill>crumple for real</span>. Details later.",
+         ru: "Прыжки, трамплины и машины, которые <span class=fill>мнутся по-настоящему</span>. Подробности позже.",
+         uk: "Стрибки, трампліни й машини, що <span class=fill>мнуться по-справжньому</span>. Подробиці згодом." },
+    ico: '<path d="M4 50h20l18-14h18"/><path d="M28 31l12-5 7 4-1 7-16 4-4-4z"/><circle cx="31" cy="40" r="3"/><circle cx="45" cy="36" r="3"/><path d="M14 30l6 2M12 36l7 1M16 24l5 4"/>' },
+  { n: null, g: { en: "Merge · Pump &amp; Shoot world", ru: "Мердж · мир Pump &amp; Shoot", uk: "Мердж · світ Pump &amp; Shoot" }, s: "proto",
+    d: { en: "A calmer game set in the <span class=fill>Pump &amp; Shoot world</span>. Details later.",
+         ru: "Более спокойная игра <span class=fill>в мире Pump &amp; Shoot</span>. Подробности позже.",
+         uk: "Спокійніша гра <span class=fill>у світі Pump &amp; Shoot</span>. Подробиці згодом." },
+    ico: '<rect x="10" y="30" width="44" height="12" rx="2"/><path d="M16 30v-8h10v8M30 30v-12h10v12M44 30v-6h6v6"/><circle cx="18" cy="46" r="4"/><circle cx="46" cy="46" r="4"/><path d="M34 14l2-4 2 4M33 12h6"/>' },
 ];
-const ST = { dev: { en: "In development", ru: "В разработке" }, proto: { en: "Prototype", ru: "Прототип" }, pause: { en: "On pause", ru: "На паузе" } };
-const CLAIM = { en: "small games · made in earnest", ru: "маленькие игры · сделанные всерьёз" };
-const SIDE = { en: "Play<br><b>the next</b><br>one", ru: "Играй<br><b>в следующую</b>" };
+const ST = { dev: { en: "In development", ru: "В разработке", uk: "У розробці" }, proto: { en: "Prototype", ru: "Прототип", uk: "Прототип" }, pause: { en: "On pause", ru: "На паузе", uk: "На паузі" } };
+const CLAIM = { en: "small games · made in earnest", ru: "маленькие игры · сделанные всерьёз", uk: "маленькі ігри · зроблені всерйоз" };
 
 let lang;
 const spanize = (txt, base, step) => [...txt].map((c, i) => `<span style="animation-delay:${(base + i * step).toFixed(2)}s">${c === " " ? "&nbsp;" : c}</span>`).join("");
@@ -329,7 +332,7 @@ function buildGrid() {
   document.getElementById("grid").innerHTML = GAMES.map((g, i) => `
     <article class="card io"><span class="num">0${i + 1}</span>
       <svg class="ico" viewBox="0 0 64 64">${g.ico}</svg>
-      <h4 class="h_who">${g.n[lang]}</h4><div class="genre">${g.g[lang]}</div>
+      <h4 class="h_who">${g.n || U[lang]}</h4><div class="genre">${g.g[lang]}</div>
       <p class="t_who">${g.d[lang]}</p>
       <div class="st ${g.s === "pause" ? "paused" : ""}">${ST[g.s][lang]}</div></article>`).join("");
 }
@@ -337,19 +340,17 @@ function buildGrid() {
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-en]").forEach(el => {
-    const v = el.getAttribute("data-" + lang);
+    const v = el.getAttribute("data-" + lang) || el.getAttribute("data-en");
     if (el.matches(".frame h2")) el.innerHTML = spanize(v, .4, .06);
     else el.innerHTML = v;
   });
   document.querySelectorAll(".glowtxt[data-sp]").forEach(el => el.innerHTML = spanize(el.dataset.sp, +el.dataset.delay, .05));
   document.getElementById("claim").innerHTML = spanize(CLAIM[lang], 2.6, .03);
-  document.getElementById("bigside").innerHTML = SIDE[lang];
   buildGrid(); observe();
-  document.getElementById("lang").textContent = lang === "en" ? "RU" : "EN";
+  document.querySelectorAll(".langs .lang").forEach(b => b.classList.toggle("cur", b.dataset.l === lang));
   try { localStorage.setItem("lang", lang); } catch (e) {}
 }
 
-// play the section animations when they scroll into view (again after a language switch)
 let io;
 function observe() {
   if (io) io.disconnect();
@@ -358,11 +359,10 @@ function observe() {
 }
 
 try { lang = localStorage.getItem("lang"); } catch (e) {}
-if (!lang) { const nl = (navigator.language || "en").toLowerCase(); lang = nl.startsWith("ru") || nl.startsWith("uk") ? "ru" : "en"; }
-document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "ru" : "en"; render(); });
+if (!["en", "ru", "uk"].includes(lang)) { const nl = (navigator.language || "en").toLowerCase(); lang = nl.startsWith("uk") ? "uk" : nl.startsWith("ru") ? "ru" : "en"; }
+document.querySelectorAll(".langs .lang").forEach(b => b.addEventListener("click", () => { lang = b.dataset.l; render(); }));
 render();
 
-// waves, like the old site
 try {
   if (window.VANTA && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const opt = { mouseControls: true, touchControls: true, gyroControls: false, minHeight: 200, minWidth: 200, scale: 1, scaleMobile: 1, color: 0x0, waveHeight: 23, waveSpeed: .65, zoom: .65 };
